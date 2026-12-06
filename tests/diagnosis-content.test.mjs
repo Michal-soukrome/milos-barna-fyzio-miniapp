@@ -7,7 +7,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import { evaluate, parse } from "groq-js";
-import { DIAGNOSIS_QUERY } from "../sanity/lib/queries.ts";
+import { ARTICLES_QUERY, DIAGNOSIS_QUERY } from "../sanity/lib/queries.ts";
 import { getReviewedContentSignature } from "../sanity/lib/reviewed-content.ts";
 
 process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = "testproject";
@@ -56,6 +56,17 @@ const paragraph = (key, text) => ({
   style: "normal",
   markDefs: [],
   children: [{ _type: "span", _key: `${key}-span`, text, marks: [] }],
+});
+
+test("article listings exclude unreviewed imported drafts", async () => {
+  const result = await evaluate(parse(ARTICLES_QUERY), {
+    dataset: [
+      { _id: "approved", _type: "article", title: "Approved", slug: { current: "approved" }, reviewed: true },
+      { _id: "drafts.procedure", _type: "article", title: "Draft", slug: { current: "procedure" }, reviewed: false },
+    ],
+  });
+  const articles = await result.get();
+  assert.deepEqual(articles.map((article) => article.slug), ["approved"]);
 });
 
 test("diagnosis query and renderer preserve interleaved text and images", async () => {

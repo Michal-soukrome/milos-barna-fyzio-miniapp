@@ -14,8 +14,11 @@ const navigation = [
   { href: "/", label: "Úvod" },
   { href: "/poradna", label: "Poradna" },
   { href: "/pruvodce", label: "Průvodce" },
+  { href: "/vykony", label: "Výkony" },
   { href: "/diagnozy", label: "Diagnózy" },
   { href: "/clanky", label: "Články" },
+  { href: "/dokumenty", label: "Dokumenty" },
+  { href: "/faq", label: "Časté dotazy" },
   { href: "/o-mne", label: "O mně" },
   { href: "/kontakt", label: "Kontakt" },
 ];
@@ -65,7 +68,7 @@ export default function Layout({
 
   // If the viewport becomes desktop-sized (rotation, resize), reset the menu
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1280px)");
     const onChange = (e: MediaQueryListEvent) => {
       if (e.matches) setMenuOpen(false);
     };
@@ -80,8 +83,6 @@ export default function Layout({
   const isActiveLink = (href: string) =>
     clientPathname === href ||
     (href !== "/" && clientPathname.startsWith(`${href}/`));
-  const isDiagnosisIndex = pathname === "/diagnozy";
-
   return (
     <div className="flex min-h-screen flex-col">
       {/* Dimmed backdrop behind the mobile menu; click to close */}
@@ -89,23 +90,24 @@ export default function Layout({
         <div
           aria-hidden="true"
           onClick={() => setMenuOpen(false)}
-          className="fixed inset-0 z-30 bg-slate-950/50 lg:hidden"
+          className="fixed inset-0 z-30 bg-slate-950/50 xl:hidden"
         />
       )}
 
-      <header className="safe-area-top sticky top-0 z-40 bg-slate-800 text-white shadow-sm">
+      <header className="safe-area-top sticky top-0 z-40 border-b border-[#e1ebe9] bg-white/95 text-[#172d3d] shadow-sm backdrop-blur">
         <div className="safe-area-inline mx-auto flex w-full max-w-7xl items-center justify-between gap-3 py-3 lg:py-4">
           <Link
             href="/"
             className="flex min-w-0 items-center gap-3"
             onClick={() => setMenuOpen(false)}
           >
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-[#123247] text-sm font-extrabold tracking-tight text-white" aria-hidden="true">MB</span>
             <div className="min-w-0">
-              <div className="truncate text-xs font-bold tracking-[0.12em] text-blue-200 sm:text-sm sm:tracking-[0.18em]">
-                MUDr. Barna Miloš, Ph.D.
+              <div className="truncate text-sm font-extrabold">
+                MUDr. Miloš Barna, Ph.D.
               </div>
-              <div className="truncate text-xs text-slate-300">
-                Srozumitelně před zákrokem i po něm
+              <div className="truncate text-[10px] font-bold uppercase tracking-[0.12em] text-[#5d7380]">
+                Informace pro pacienty
               </div>
             </div>
           </Link>
@@ -113,7 +115,7 @@ export default function Layout({
           {/* Mobile menu button */}
           <button
             type="button"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-100 transition-colors hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 lg:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e6f4f2] text-[#123247] transition-colors hover:bg-[#d4ece8] focus-visible:ring-2 focus-visible:ring-teal-700 xl:hidden"
             aria-label={menuOpen ? "Zavřít menu" : "Otevřít menu"}
             aria-expanded={menuOpen}
             aria-controls="main-nav"
@@ -129,7 +131,7 @@ export default function Layout({
           {/* Desktop nav */}
           <nav
             aria-label="Hlavní navigace"
-            className="hidden items-center gap-2 text-sm lg:flex"
+            className="hidden items-center gap-0.5 text-sm xl:flex"
           >
             {navigation.map(({ href, label }) => {
               const isActive = isActiveLink(href);
@@ -138,10 +140,10 @@ export default function Layout({
                   key={href}
                   href={href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`rounded-lg px-3 py-2 font-semibold transition-colors ${
+                  className={`rounded-lg px-2 py-2 text-[13px] font-semibold transition-colors ${
                     isActive
-                      ? "bg-slate-700 text-blue-200"
-                      : "text-slate-100 hover:bg-slate-700 hover:text-blue-200"
+                      ? "text-[#117c84]"
+                      : "text-[#49616e] hover:text-[#117c84]"
                   }`}
                 >
                   {label}
@@ -155,7 +157,7 @@ export default function Layout({
         <nav
           id="main-nav"
           aria-label="Hlavní navigace"
-          className={`mobile-navigation-panel absolute inset-x-0 top-full overflow-y-auto border-t border-slate-700 bg-slate-800 shadow-xl lg:hidden ${
+          className={`mobile-navigation-panel absolute inset-x-0 top-full overflow-y-auto border-t border-[#e1ebe9] bg-white shadow-xl xl:hidden ${
             menuOpen ? "block" : "hidden"
           }`}
         >
@@ -169,8 +171,8 @@ export default function Layout({
                     aria-current={isActive ? "page" : undefined}
                     className={`flex min-h-12 items-center rounded-lg px-4 text-base font-semibold transition-colors ${
                       isActive
-                        ? "bg-slate-700 text-blue-200"
-                        : "text-slate-100 hover:bg-slate-700 hover:text-blue-200"
+                        ? "bg-[#e6f4f2] text-[#096269]"
+                        : "text-[#172d3d] hover:bg-[#e6f4f2]"
                     }`}
                   >
                     {label}
@@ -184,12 +186,12 @@ export default function Layout({
 
       <div className="flex-1">{children}</div>
 
-      <footer className="border-t border-slate-700 bg-slate-800 text-slate-100">
+      <footer className="border-t border-[#23495a] bg-[#112d3e] text-slate-100">
         <div className="safe-area-inline mx-auto grid w-full max-w-7xl gap-10 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div>
             <Link href="/" className="inline-flex flex-col">
-              <span className="text-sm font-bold tracking-[0.16em] text-blue-200">
-                MUDr. Barna Miloš, Ph.D.
+              <span className="text-sm font-bold tracking-[0.08em] text-teal-100">
+                MUDr. Miloš Barna, Ph.D.
               </span>
               <span className="mt-1 text-sm text-slate-300">
                 Srozumitelně před zákrokem i po něm

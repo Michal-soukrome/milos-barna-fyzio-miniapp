@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import PageContainer from "@/components/PageContainer";
+import ReferencePageHero from "@/components/ReferencePageHero";
 import { Timeline, type TimelineItem } from "@/components/Timeline";
 
 export const metadata: Metadata = {
@@ -58,7 +59,8 @@ const timeline: TimelineItem[] = [
 export default function AboutMePage() {
   return (
     <PageContainer>
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+      <ReferencePageHero label="O mně" title="MUDr. Miloš Barna, Ph.D." description="Srozumitelně před zákrokem i po něm." />
+      <section className="mt-8 rounded-3xl border border-[#dfe9e8] bg-white p-6 sm:p-10">
         <div className="grid gap-8 md:grid-cols-[minmax(0,280px)_1fr] md:items-center">
           <Image
             src="/milos/milos_barna_ml.jpeg"
@@ -69,9 +71,8 @@ export default function AboutMePage() {
             className="h-auto w-full rounded-2xl object-cover"
           />
           <div>
-            <h1 className="font-serif-display mt-2 text-4xl leading-tight text-slate-800 sm:text-5xl">
-              MUDr. Barna Miloš, Ph.D.
-            </h1>
+            <p className="reference-eyebrow">Kdo jsem</p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-800 sm:text-4xl">Péče a informace pro pacienty</h2>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
               Jsem lékař a pomáhám lidem zorientovat se v péči před zákrokem i
               po něm. Záleží mi na tom, abyste věděli, co vás čeká a kam se

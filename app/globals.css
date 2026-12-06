@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --font-serif: Georgia, "Times New Roman", serif;
-  --font-sans: "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-serif: Inter, "Segoe UI", Arial, sans-serif;
+  --font-sans: Inter, "Segoe UI", Arial, sans-serif;
   --safe-area-inset-top: env(safe-area-inset-top, 0px);
   --safe-area-inset-right: env(safe-area-inset-right, 0px);
   --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
@@ -10,12 +10,46 @@
 }
 
 html {
-  @apply bg-slate-50;
+  background: #f6f9f8;
 }
 
 body {
-  @apply bg-slate-50 text-slate-800;
+  background: #f6f9f8;
+  color: #172d3d;
   font-family: var(--font-sans);
+}
+
+.reference-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #17394e, #0e2d42);
+  color: white;
+}
+
+.reference-hero::after {
+  content: "";
+  position: absolute;
+  right: -160px;
+  top: -230px;
+  width: 550px;
+  height: 550px;
+  border: 1px solid #ffffff1e;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.reference-eyebrow {
+  color: #117c84;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.reference-card {
+  border: 1px solid #dfe9e8;
+  border-radius: 20px;
+  background: white;
 }
 
 .safe-area-inline {
@@ -54,6 +88,14 @@ button {
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body > div > header,
+  body > div > footer,
+  .no-print {
+    display: none !important;
   }
 }
 

@@ -66,6 +66,11 @@ export default async function DiagnosisPage({
           <div className="mt-8">
             <MedicalBody body={diagnosis.body} />
           </div>
+          <section className="mt-8 rounded-xl border border-[#dfe9e8] bg-[#f4f8f7] p-5">
+            <h2 className="text-lg font-bold">Je nutná operace?</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Samotný název diagnózy nestačí k rozhodnutí. Možnosti léčby a případnou operaci proberte se svým ošetřujícím lékařem.</p>
+            <Link href="/vykony" className="mt-3 inline-block text-sm font-semibold text-[#096269] underline">Přehled operačních výkonů ↗</Link>
+          </section>
           <p className="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-600">
             Tyto informace mají obecný charakter a nenahrazují osobní lékařské
             vyšetření ani doporučení vašeho lékaře. Konkrétní léčbu vždy

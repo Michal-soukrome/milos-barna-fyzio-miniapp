@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageContainer from "@/components/PageContainer";
+import ReferencePageHero from "@/components/ReferencePageHero";
 import { ARTICLES_QUERY } from "@/sanity/lib/queries";
 import { isSanityConfigured, sanityClient } from "@/sanity/lib/client";
 import { ArticleSummary } from "@/sanity/lib/types";
@@ -35,10 +36,8 @@ export default async function ArticlesPage() {
 
   return (
     <PageContainer>
-      <section>
-        <h1 className="font-serif-display text-3xl leading-tight text-slate-800">
-          Články
-        </h1>
+      <ReferencePageHero label="Články" title="Informace pro pacienty" description="Srozumitelné informace o častých obtížích a možnostech léčby." />
+      <section className="pt-8">
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
           Srozumitelné informace o častých obtížích a možnostech léčby,
           přehledně podle oblasti těla. Každý zveřejněný článek prošel lékařskou

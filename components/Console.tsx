@@ -11,6 +11,7 @@ import {
 import TopicActions from "@/components/TopicActions";
 import TopicMatcher from "@/components/TopicMatcher";
 import PageContainer from "@/components/PageContainer";
+import ReferencePageHero from "@/components/ReferencePageHero";
 
 const AGE_GROUPS: AgeGroup[] = ["child", "adult", "senior"];
 
@@ -129,12 +130,10 @@ export default function Console({
   if (topics.length === 0) {
     return (
       <PageContainer>
-        <h1 className="font-serif-display mb-4 text-3xl text-slate-800">
-          Rady a tipy pro pacienty
-        </h1>
+        <ReferencePageHero label="Poradna" title="Rady a tipy pro pacienty" description="Praktické informace před zákrokem i po něm." />
         <p
           role="status"
-          className="rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-600"
+          className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-600"
         >
           {isSanityConfigured
             ? "Zatím nejsou zveřejněné žádné pokyny pro pacienty."
@@ -146,16 +145,9 @@ export default function Console({
 
   return (
     <PageContainer>
-      <header className="mb-8">
-        <h1 className="font-serif-display text-3xl leading-tight text-slate-800">
-          Rady a tipy pro pacienty
-        </h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          Najděte radu podle své situace, nebo procházejte všechny zveřejněné
-          rady a tipy. Konkrétní pokyny můžete otevřít také přímo přes odkaz
-          nebo QR kód.
-        </p>
-      </header>
+      <div className="mb-8">
+        <ReferencePageHero label="Poradna" title="Rady a tipy pro pacienty" description="Najděte radu podle své situace, nebo procházejte všechny zveřejněné rady a tipy. Konkrétní pokyny můžete otevřít také přímo přes odkaz nebo QR kód." />
+      </div>
 
       <div className="space-y-6">
         <TopicMatcher topics={topics} />

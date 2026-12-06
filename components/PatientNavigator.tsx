@@ -424,9 +424,9 @@ export default function PatientNavigator({
   return (
     <section className="space-y-5">
       <header>
-        <h1 className="font-serif-display text-3xl leading-tight text-slate-800">
+        <h2 className="font-serif-display text-3xl leading-tight text-slate-800">
           Průvodce obtížemi
-        </h1>
+        </h2>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
           Odpovězte na čtyři krátké otázky a najděte rady a tipy k vašim
           obtížím. Průvodce neurčuje diagnózu ani naléhavost stavu a nenahrazuje

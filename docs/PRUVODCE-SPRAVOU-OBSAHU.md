@@ -12,9 +12,14 @@ V administraci můžete spravovat tyto tři druhy obsahu:
 - **Diagnózy** – zobrazují se v části **Diagnózy** (`/diagnozy`).
 - **Vzdělávací články** – zobrazují se v části **Články** (`/clanky`).
 
-Úvodní stránka, stránka **O mně**, kontaktní údaje, navigace a vzhled webu
+Úvodní stránka, stránky **O mně**, **Kontakt**, **Výkony**, **Dokumenty**
+a **Časté dotazy**, rozcestníky před operací a po operaci, navigace a vzhled webu
 se v tomto Studiu neupravují. Pokud potřebujete změnit některou z těchto
 stránek, požádejte správce webu.
+
+Podklady z návrhu ortopedického webu jsou uložené v projektu mezi koncepty.
+Nejsou tím zveřejněné ani odborně schválené. Pracovní texty ve Studiu je před
+zveřejněním nutné upravit a projít běžnou lékařskou kontrolou.
 
 ## Než začnete
 
@@ -125,7 +130,8 @@ lékařské kontroly nelze obejít.
 - **Název** – výstižný název článku.
 - **Adresa článku** – Studio ji po zadání názvu vytváří automaticky. Po
   zveřejnění ji bez domluvy neměňte.
-- **Oblast těla** – vyberte hlavní oblast, do které článek patří.
+- **Oblast těla** – vyberte hlavní oblast, do které článek patří; k dispozici
+  je i oblast **Rameno**.
 - **Krátký úvod** – krátké shrnutí pro přehled článků.
 - **Kategorie** – přidejte vhodná klíčová slova. U podobných článků používejte
   stejné názvy kategorií.

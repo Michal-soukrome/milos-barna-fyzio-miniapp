@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import PageContainer from "@/components/PageContainer";
+import Link from "next/link";
+import ReferencePageHero from "@/components/ReferencePageHero";
 import DiagnosisBrowser, {
   type BrowserGroup,
 } from "@/components/DiagnosisBrowser";
@@ -22,10 +24,12 @@ export default async function DiagnosesPage() {
 
   return (
     <PageContainer>
-      <section>
-        <h1 className="font-serif-display text-3xl leading-tight text-slate-800">
-          Diagnózy a možnosti léčby
-        </h1>
+      <ReferencePageHero label="Diagnózy" title="Diagnózy a možnosti léčby" description="Srozumitelné informace o diagnózách, typech poranění a možnostech léčby." />
+      <section className="pt-8">
+        <div className="rounded-r-xl border-l-4 border-[#117c84] bg-[#e6f3f1] p-5 text-sm leading-6 text-[#31525d]">
+          <p><strong>Je operace nutná?</strong> Záleží na vašich obtížích a nálezu. O možnostech léčby a případné operaci rozhodujete s ošetřujícím lékařem.</p>
+          <Link href="/vykony" className="mt-2 inline-block font-bold text-[#096269] underline">Přehled operačních výkonů ↗</Link>
+        </div>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
           Základem úspěšné léčby onemocnění a deformit nohy je správné stanovení
           diagnózy. Nejčastějším důvodem návštěvy ortopedické ambulance je

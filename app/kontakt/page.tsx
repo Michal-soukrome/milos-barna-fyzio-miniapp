@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageContainer from "@/components/PageContainer";
+import ReferencePageHero from "@/components/ReferencePageHero";
 
 export const metadata: Metadata = {
   title: "Kontakt | Miloš Barna",
@@ -19,11 +20,11 @@ const contactDetails = [
 export default function ContactPage() {
   return (
     <PageContainer>
-      <section>
+      <ReferencePageHero label="Kontakt" title="Kde mě najdete a jak se spojit" description="Kontaktní informace a možnosti, jak se na mě obrátit." />
+      <section className="py-10">
         <header>
-          <h1 className="font-serif-display text-3xl leading-tight text-slate-800">
-            Kontakt
-          </h1>
+          <p className="reference-eyebrow">Kontaktní informace</p>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight">Spojte se se mnou</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
             Potřebujete se na něco zeptat?
           </p>
@@ -32,7 +33,7 @@ export default function ContactPage() {
             {contactDetails.map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl border border-slate-200 bg-slate-50 p-5"
+                className="reference-card p-6"
               >
                 <dt className="text-sm font-bold text-slate-800">
                   {item.label}

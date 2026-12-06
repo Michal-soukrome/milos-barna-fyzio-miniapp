@@ -1,0 +1,33 @@
+co nejjednodušeji odbavit pacienta
+- tři typy pacientu:
+
+-- prijdou s diagnozou a chteji vedet co s tim
+--- je to nutne k operaci ci nikoliv?
+
+-- jdou k operaci
+--- predoperacni (co je potřeba, ortéza/berle,, kdy je nastup..)
+
+-- po operaci
+--- chci informace
+--- mam obtíže
+
+..
+
+flow návštěvníka
+- vybrat po/před operací/informativní návštěva
+- vybrat část těla (koleno rameno kyčel) + obecne doporuceni napr po operacich ledovani, před operaci predoperacni vysetreni stahnout (.pdf) nebo polozka "zatím mi nikdo nevolal ohledne nastupu" (iscare vola 14 dnu před, brandys 3 dny před atd.)
+- dostane ho to na konkretni diagnozy z dane casti tela
+- nemusi konkretne vedet co mu je nebo co ho boli, v takovem pripade budou diagnozy napric ze všech lidských casti
+
+..
+
+oblasti léčby:
+1. koleno -> artroskopie, endoprotéza
+2. kyčel
+3. rameno
+
+..
+
+pridat odkaz na objednavani přes navstevalekare
+https://www.navstevalekare.cz/lekari/ortoped-ortopedie-s51015/praha-kraj-k313/praha-4-o580/krc-m11161/mudr-milos-barna-d40379.html
+
