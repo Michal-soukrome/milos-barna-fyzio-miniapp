@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import Container from "@/components/Container";
+import JsonLd from "@/components/JsonLd";
 import ReferencePageHero from "@/components/ReferencePageHero";
 import ShareButton from "@/components/ShareButton";
 import { isEmailConfigured } from "@/lib/site-paths";
-import { BOOKING_URL, DIAGNOSES, getBodyPart } from "@/content/data";
+import { BOOKING_URL, DIAGNOSES, SITE_URL, getBodyPart } from "@/content/data";
 import { readDiagnosisMarkdown, renderMarkdown } from "@/lib/markdown";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,10 +26,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const diagnosis = findDiagnosis((await params).slug);
-  return {
-    title: `${diagnosis?.title} | MUDr. Miloš Barna`,
-    description: diagnosis?.summary,
-  };
+  return pageMetadata(
+    `${diagnosis?.title} | MUDr. Miloš Barna`,
+    `${diagnosis?.summary} Kdy stačí rehabilitace a kdy je vhodná operace.`,
+    "article",
+  );
 }
 
 export default async function DiagnosisPage({ params }: Props) {
@@ -37,6 +40,15 @@ export default async function DiagnosisPage({ params }: Props) {
 
   return (
     <Container>
+      <JsonLd
+        data={{
+          "@type": "MedicalWebPage",
+          url: new URL(`/diagnozy/${slug}`, SITE_URL).toString(),
+          inLanguage: "cs",
+          about: { "@type": "MedicalCondition", name: diagnosis.title, description: diagnosis.summary },
+          author: { "@type": "Physician", name: "MUDr. Miloš Barna, Ph.D.", url: SITE_URL },
+        }}
+      />
       <ReferencePageHero
         crumbs={[
           {

@@ -6,7 +6,7 @@
  * To switch to a smarter matcher later (e.g. Cloudflare embeddings), replace
  * `answer()` – the UI only depends on its return type.
  */
-import { BODY_PARTS, DIAGNOSES, SITUATIONS, TIPS, type BodyPartSlug, type SituationSlug } from "../content/data";
+import { BODY_PARTS, DIAGNOSES, SITUATIONS, TIPS, type BodyPartSlug, type SituationSlug } from "../content/data.ts";
 
 export type AssistantLink = { title: string; subtitle: string; href: string };
 export type AssistantAnswer =
@@ -156,6 +156,11 @@ const detect = <K extends string>(q: string, triggers: Record<K, string[]>) =>
 
 const GREETINGS = /^(ahoj|dobry den|dobry vecer|zdravim|cau|hello|hi)\b/;
 
+/** Wants to reach the clinic (call, book, address, price…) rather than read about a condition. */
+const CONTACT = ["zavolat", "zavolam", "telefon", "cislo na", "kontakt", "objednat", "objednam", "objednani", "termin",
+  "adres", "kde ordin", "ordinac", "ordinuj", "email", "e-mail", "napsat", "napisu", "cena", "cenik", "kolik stoji",
+  "zaplat", "pojistov", "parkov"];
+
 export function answer(question: string): AssistantAnswer {
   const q = ` ${normalize(question).trim()} `;
 
@@ -166,6 +171,10 @@ export function answer(question: string): AssistantAnswer {
   const bodyPart = detect(q, BODY_PART_TRIGGERS);
   const situation = detect(q, SITUATION_TRIGGERS);
   const words = normalize(question).split(/[^a-z0-9]+/);
+
+  if (!bodyPart && !situation && CONTACT.some((t) => q.includes(t))) {
+    return { kind: "none", text: "Rádi se vám ozveme. Kontakt a možnost objednání najdete tady:" };
+  }
 
   // A body part we don't cover (and none we do) → say so instead of guessing.
   if (!bodyPart && words.some((w) => OUT_OF_SCOPE.some((o) => w.startsWith(o)))) {

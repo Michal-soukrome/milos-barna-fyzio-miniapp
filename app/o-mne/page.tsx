@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Container from "@/components/Container";
 import ReferencePageHero from "@/components/ReferencePageHero";
 import { Timeline, type TimelineItem } from "@/components/Timeline";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "O mně | Miloš Barna",
-  description:
-    "Jsem Miloš Barna, lékař. Přečtěte si, jak vám mohu pomoci před zákrokem i po něm.",
-};
+export const metadata: Metadata = pageMetadata(
+  "O mně | MUDr. Miloš Barna",
+  "Jsem Miloš Barna, lékař. Přečtěte si, jak vám mohu pomoci před zákrokem i po něm.",
+);
 
 const careSections = [
   {

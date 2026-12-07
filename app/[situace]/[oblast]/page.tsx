@@ -6,6 +6,7 @@ import ReferencePageHero from "@/components/ReferencePageHero";
 import ShareButton from "@/components/ShareButton";
 import { isEmailConfigured } from "@/lib/site-paths";
 import Tips from "@/components/Tips";
+import { pageMetadata } from "@/lib/seo";
 import {
   BODY_PARTS,
   SITUATIONS,
@@ -28,7 +29,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { situace, oblast } = await params;
-  return { title: `${getSituation(situace)?.title} – ${getBodyPart(oblast)?.title} | MUDr. Miloš Barna` };
+  const situation = getSituation(situace);
+  const part = getBodyPart(oblast);
+  return pageMetadata(
+    `${situation?.title} – ${part?.title} | MUDr. Miloš Barna`,
+    `${part?.title}: ${situation?.question} Doporučení a diagnózy srozumitelně.`,
+  );
 }
 
 export default async function BodyPartPage({ params }: Props) {

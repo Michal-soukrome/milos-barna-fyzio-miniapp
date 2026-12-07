@@ -1,13 +1,24 @@
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, ClipboardList, HeartPulse } from "lucide-react";
 import Container from "@/components/Container";
-import { BOOKING_URL, SITUATIONS } from "@/content/data";
+import JsonLd from "@/components/JsonLd";
+import { BOOKING_URL, SITE_URL, SITUATIONS } from "@/content/data";
 
 const icons = { "mam-diagnozu": HeartPulse, "pred-operaci": ClipboardList, "po-operaci": BookOpen };
 
 export default function HomePage() {
   return (
     <Container>
+      <JsonLd
+        data={{
+          "@type": "Physician",
+          name: "MUDr. Miloš Barna, Ph.D.",
+          url: SITE_URL,
+          medicalSpecialty: "https://schema.org/Musculoskeletal",
+          description: "Ortoped – koleno, kyčel, rameno. Informace pro pacienty před operací i po ní.",
+          sameAs: [BOOKING_URL],
+        }}
+      />
       <section className="pb-12 pt-4 sm:pb-16 sm:pt-8">
         <p className="reference-eyebrow">Informace pro pacienty</p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Co právě řešíte?</h1>

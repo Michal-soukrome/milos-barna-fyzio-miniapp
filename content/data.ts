@@ -8,6 +8,9 @@
  *   jen když soubor existuje.
  */
 
+/** Public address of the site – used for the sitemap, social previews and search engines. */
+export const SITE_URL = "https://mudrbarna.cz";
+
 export const BOOKING_URL =
   "https://www.navstevalekare.cz/lekari/ortoped-ortopedie-s51015/praha-kraj-k313/praha-4-o580/krc-m11161/mudr-milos-barna-d40379.html";
 

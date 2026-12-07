@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Container from "@/components/Container";
 import ReferencePageHero from "@/components/ReferencePageHero";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Ochrana osobních údajů | MUDr. Miloš Barna" };
+export const metadata: Metadata = pageMetadata(
+  "Ochrana osobních údajů | MUDr. Miloš Barna",
+  "Jak web zpracovává osobní údaje: hosting, odeslání odkazu e-mailem a asistent, který dotazy nikam neposílá.",
+);
 
 export default function PrivacyPage() {
   return (

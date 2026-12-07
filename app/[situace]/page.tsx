@@ -5,6 +5,7 @@ import BodyPartIllustration from "@/components/BodyPartIllustration";
 import Container from "@/components/Container";
 import ReferencePageHero from "@/components/ReferencePageHero";
 import Tips from "@/components/Tips";
+import { pageMetadata } from "@/lib/seo";
 import { BODY_PARTS, SITUATIONS, UNKNOWN_PART, getSituation, getTips } from "@/content/data";
 
 type Props = { params: Promise<{ situace: string }> };
@@ -17,7 +18,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const situation = getSituation((await params).situace);
-  return { title: `${situation?.title} | MUDr. Miloš Barna` };
+  return pageMetadata(
+    `${situation?.title} | MUDr. Miloš Barna`,
+    `${situation?.question} Koleno, kyčel a rameno – doporučení a přehled diagnóz.`,
+  );
 }
 
 export default async function SituationPage({ params }: Props) {
@@ -34,7 +38,7 @@ export default async function SituationPage({ params }: Props) {
         <Container className="grid items-start gap-10 py-10 md:grid-cols-2 lg:py-14">
           <div className="md:self-center">
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Které části těla se to týká?</h2>
-            <p className="mt-2 text-[#5d7380]">Vyberte oblast<span className="hidden md:inline"> v seznamu nebo klikněte na kloub</span>.</p>
+            <p className="mt-2 text-[#49616e]">Vyberte oblast<span className="hidden md:inline"> v seznamu nebo klikněte na kloub</span>.</p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
               {[...BODY_PARTS, UNKNOWN_PART].map((part) => (
                 <li key={part.slug}>

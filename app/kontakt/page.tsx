@@ -3,8 +3,12 @@ import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/Container";
 import ReferencePageHero from "@/components/ReferencePageHero";
 import { BOOKING_URL } from "@/content/data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Kontakt | MUDr. Miloš Barna" };
+export const metadata: Metadata = pageMetadata(
+  "Kontakt | MUDr. Miloš Barna",
+  "Kontakt a online objednání k ortopedovi MUDr. Miloši Barnovi, Ph.D.",
+);
 
 const contactDetails = [
   { label: "Adresa", value: "[Doplnit]" },

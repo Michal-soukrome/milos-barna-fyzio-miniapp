@@ -24,6 +24,8 @@ Other pages: `/o-mne`, `/kontakt`, `/ochrana-osobnich-udaju`. The header has an
 | Hospitals and when they call | `HOSPITALS` in `content/data.ts` |
 | Downloadable PDFs | `public/dokumenty/` – the button appears once the file exists |
 | Booking link | `BOOKING_URL` in `content/data.ts` |
+| Site address (sitemap, previews) | `SITE_URL` in `content/data.ts` |
+| Link preview image, tab icon | `app/opengraph-image.tsx`, `app/icon.tsx`, `app/apple-icon.tsx` |
 | Contact details | `app/kontakt/page.tsx` |
 | Bio and career timeline | `app/o-mne/page.tsx` |
 | Privacy notice | `app/ochrana-osobnich-udaju/page.tsx` |
@@ -43,6 +45,8 @@ Kontakt and Objednat se. It also always shows 155/112.
 - **Tuning:** if real questions miss, add lay words to `SYNONYMS` (e.g. "vyklou" → "luxace") or
   body-part words to `BODY_PART_TRIGGERS` in `lib/assistant.ts`. All words are lowercase
   without diacritics and match as word beginnings.
+- **Tests:** `tests/assistant.test.ts` checks real questions against expected answers. When you
+  tune the vocabulary because a question missed, add that question there too and run `npm test`.
 - **Upgrade path:** to add smarter matching later (e.g. Cloudflare embeddings), replace
   `answer()`. The UI depends only on its return type.
 
@@ -61,7 +65,19 @@ the office.
   5 requests per minute per IP is a sensible limit.
 - To remove sharing from a page, delete its `<ShareButton … />` line.
 
+## Search engines and link previews
+
+- `sitemap.xml` and `robots.txt` are generated from the content (`app/sitemap.ts`, `app/robots.ts`).
+- Every page sets its title, description and preview through `pageMetadata()` in `lib/seo.ts`.
+  Use it for new pages: Next replaces rather than merges a parent's `openGraph`, so a page that
+  builds its own loses the preview image.
+- Structured data (schema.org): `Physician` on the home page, `MedicalCondition` on diagnosis
+  pages (`components/JsonLd.tsx`).
+
 ## Before launch
+
+- [ ] Confirm the domain in `SITE_URL` (currently `https://mudrbarna.cz`) and submit
+      `/sitemap.xml` in Google Search Console
 
 Placeholders show on the site as `[doplnit]` until they are filled in:
 
@@ -79,6 +95,7 @@ Placeholders show on the site as `[doplnit]` until they are filled in:
 npm install
 npm run dev
 npm run build
+npm test
 ```
 
 ## History
