@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import PageContainer from "@/components/PageContainer";
+import Container from "@/components/Container";
 import ReferencePageHero from "@/components/ReferencePageHero";
 import { BOOKING_URL } from "@/content/data";
 
@@ -14,7 +14,7 @@ const contactDetails = [
 
 export default function ContactPage() {
   return (
-    <PageContainer>
+    <Container>
       <ReferencePageHero crumbs={[{ label: "Kontakt" }]} title="Kontakt a objednání" />
       <section className="py-10">
         <div className="reference-card flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
@@ -35,6 +35,6 @@ export default function ContactPage() {
           ))}
         </dl>
       </section>
-    </PageContainer>
+    </Container>
   );
 }

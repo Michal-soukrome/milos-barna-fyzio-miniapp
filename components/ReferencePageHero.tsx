@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Container from "@/components/Container";
 
 type Crumb = { label: string; href: string };
 
@@ -12,8 +13,8 @@ export default function ReferencePageHero({
   description?: string;
 }) {
   return (
-    <header className="reference-hero">
-      <div className="reference-hero-inner safe-area-inline mx-auto w-full max-w-7xl py-10 sm:py-14">
+    <header className="reference-hero full-bleed">
+      <Container className="reference-hero-inner py-10 sm:py-14">
         <nav aria-label="Drobečková navigace" className="mb-6 text-xs text-teal-100">
           {[{ label: "Úvod", href: "/" }, ...crumbs].map((crumb, i, all) => (
             <span key={crumb.label}>
@@ -30,7 +31,7 @@ export default function ReferencePageHero({
         {description && (
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#c7dce2]">{description}</p>
         )}
-      </div>
+      </Container>
     </header>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DiagnosisList from "@/components/DiagnosisList";
-import PageContainer from "@/components/PageContainer";
+import Container from "@/components/Container";
 import ReferencePageHero from "@/components/ReferencePageHero";
 import ShareButton from "@/components/ShareButton";
 import { isEmailConfigured } from "@/lib/site-paths";
@@ -47,7 +47,7 @@ export default async function BodyPartPage({ params }: Props) {
   tips.sort((a, b) => Number(!!b.important) - Number(!!a.important));
 
   return (
-    <PageContainer>
+    <Container>
       <ReferencePageHero
         crumbs={[{ label: situation.title, href: `/${situation.slug}` }, { label: part.title }]}
         title={`${situation.title} · ${part.title}`}
@@ -78,6 +78,6 @@ export default async function BodyPartPage({ params }: Props) {
           </div>
         ))}
       </section>
-    </PageContainer>
+    </Container>
   );
 }

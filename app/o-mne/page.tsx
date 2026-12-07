@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageContainer from "@/components/PageContainer";
+import Container from "@/components/Container";
 import ReferencePageHero from "@/components/ReferencePageHero";
 import { Timeline, type TimelineItem } from "@/components/Timeline";
 
@@ -57,7 +57,7 @@ const timeline: TimelineItem[] = [
 
 export default function AboutMePage() {
   return (
-    <PageContainer>
+    <Container>
       <ReferencePageHero crumbs={[{ label: "O mně" }]} title="MUDr. Miloš Barna, Ph.D." description="Srozumitelně před zákrokem i po něm." />
       <section className="mt-8 rounded-3xl border border-[#dfe9e8] bg-white p-6 sm:p-10">
         <div className="max-w-3xl">
@@ -93,6 +93,6 @@ export default function AboutMePage() {
           <Timeline items={timeline} />
         </div>
       </section>
-    </PageContainer>
+    </Container>
   );
 }

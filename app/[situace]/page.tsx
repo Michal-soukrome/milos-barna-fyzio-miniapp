@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BodyPartIllustration from "@/components/BodyPartIllustration";
-import PageContainer from "@/components/PageContainer";
+import Container from "@/components/Container";
 import ReferencePageHero from "@/components/ReferencePageHero";
 import Tips from "@/components/Tips";
 import { BODY_PARTS, SITUATIONS, UNKNOWN_PART, getSituation, getTips } from "@/content/data";
@@ -27,12 +27,11 @@ export default async function SituationPage({ params }: Props) {
   const tips = getTips(situation.slug, "vse");
 
   return (
-    <PageContainer>
+    <Container>
       <ReferencePageHero crumbs={[{ label: situation.title }]} title={situation.title} description={situation.question} />
 
-      {/* Full-bleed band, same technique as .reference-hero */}
-      <section className="mx-[calc(50%-50vw)] bg-[#e6f4f2]">
-        <div className="safe-area-inline mx-auto grid w-full max-w-7xl items-start gap-10 py-10 md:grid-cols-2 lg:py-14">
+      <section className="full-bleed bg-[#e6f4f2]">
+        <Container className="grid items-start gap-10 py-10 md:grid-cols-2 lg:py-14">
           <div className="md:self-center">
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Které části těla se to týká?</h2>
             <p className="mt-2 text-[#5d7380]">Vyberte oblast<span className="hidden md:inline"> v seznamu nebo klikněte na kloub</span>.</p>
@@ -47,7 +46,7 @@ export default async function SituationPage({ params }: Props) {
             </ul>
           </div>
           <BodyPartIllustration situationSlug={situation.slug} />
-        </div>
+        </Container>
       </section>
 
       {tips.length > 0 && (
@@ -56,6 +55,6 @@ export default async function SituationPage({ params }: Props) {
           <Tips tips={tips} />
         </section>
       )}
-    </PageContainer>
+    </Container>
   );
 }

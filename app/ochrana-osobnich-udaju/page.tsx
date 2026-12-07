@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import PageContainer from "@/components/PageContainer";
+import Container from "@/components/Container";
 import ReferencePageHero from "@/components/ReferencePageHero";
 
 export const metadata: Metadata = { title: "Ochrana osobních údajů | MUDr. Miloš Barna" };
 
 export default function PrivacyPage() {
   return (
-    <PageContainer>
+    <Container>
       <ReferencePageHero crumbs={[{ label: "Ochrana osobních údajů" }]} title="Ochrana osobních údajů" />
-      <article className="md mx-auto max-w-3xl py-10">
+      <Container as="article" size="reading" className="md py-10">
         <h2>Správce</h2>
         <p>Správcem je MUDr. Miloš Barna, Ph.D. Adresa: [Doplnit]. E-mail: [Doplnit].</p>
 
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
           </a>
           .
         </p>
-      </article>
-    </PageContainer>
+      </Container>
+    </Container>
   );
 }

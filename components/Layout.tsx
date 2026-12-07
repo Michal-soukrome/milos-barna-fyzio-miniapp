@@ -5,6 +5,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Assistant from "@/components/Assistant";
+import Container from "@/components/Container";
 import { BOOKING_URL, SITUATIONS } from "@/content/data";
 
 const navigation = [
@@ -37,7 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="safe-area-top sticky top-0 z-40 border-b border-[#e1ebe9] bg-white/95 text-[#172d3d] shadow-sm backdrop-blur">
-        <div className="safe-area-inline mx-auto flex w-full max-w-7xl items-center justify-between gap-3 py-3">
+        <Container className="flex items-center justify-between gap-3 py-3">
           <Link href="/" className="flex min-w-0 items-center gap-3">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-[#123247] text-sm font-extrabold text-white" aria-hidden="true">MB</span>
             <span className="min-w-0">
@@ -61,7 +62,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           >
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
-        </div>
+        </Container>
 
         <nav
           id="main-nav"
@@ -76,10 +77,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <main className="flex-1">{children}</main>
 
       <footer className="mt-12 bg-[#112d3e] text-sm text-slate-300">
-        <div className="safe-area-inline mx-auto flex w-full max-w-7xl flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
           <span>MUDr. Miloš Barna, Ph.D. · Informace na webu nenahrazují vyšetření lékařem.</span>
           <Link href="/ochrana-osobnich-udaju" className="underline underline-offset-4 hover:text-white">Ochrana osobních údajů</Link>
-        </div>
+        </Container>
       </footer>
 
       <Assistant />

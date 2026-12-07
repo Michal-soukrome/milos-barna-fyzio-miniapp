@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, ClipboardList, HeartPulse } from "lucide-react";
-import PageContainer from "@/components/PageContainer";
+import Container from "@/components/Container";
 import { BOOKING_URL, SITUATIONS } from "@/content/data";
 
 const icons = { "mam-diagnozu": HeartPulse, "pred-operaci": ClipboardList, "po-operaci": BookOpen };
 
 export default function HomePage() {
   return (
-    <PageContainer>
+    <Container>
       <section className="pb-12 pt-4 sm:pb-16 sm:pt-8">
         <p className="reference-eyebrow">Informace pro pacienty</p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Co právě řešíte?</h1>
@@ -44,6 +44,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-    </PageContainer>
+    </Container>
   );
 }

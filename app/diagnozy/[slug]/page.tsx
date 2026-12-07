@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import PageContainer from "@/components/PageContainer";
+import Container from "@/components/Container";
 import ReferencePageHero from "@/components/ReferencePageHero";
 import ShareButton from "@/components/ShareButton";
 import { isEmailConfigured } from "@/lib/site-paths";
@@ -13,15 +13,21 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 // Several entries (e.g. "Stav po operaci menisku") share one text; the first is the canonical one.
-const findDiagnosis = (slug: string) => DIAGNOSES.find((d) => d.page === slug && !d.afterSurgery);
+const findDiagnosis = (slug: string) =>
+  DIAGNOSES.find((d) => d.page === slug && !d.afterSurgery);
 
 export function generateStaticParams() {
-  return [...new Set(DIAGNOSES.flatMap((d) => (d.page ? [d.page] : [])))].map((slug) => ({ slug }));
+  return [...new Set(DIAGNOSES.flatMap((d) => (d.page ? [d.page] : [])))].map(
+    (slug) => ({ slug }),
+  );
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const diagnosis = findDiagnosis((await params).slug);
-  return { title: `${diagnosis?.title} | MUDr. Miloš Barna`, description: diagnosis?.summary };
+  return {
+    title: `${diagnosis?.title} | MUDr. Miloš Barna`,
+    description: diagnosis?.summary,
+  };
 }
 
 export default async function DiagnosisPage({ params }: Props) {
@@ -30,31 +36,48 @@ export default async function DiagnosisPage({ params }: Props) {
   if (!diagnosis) notFound();
 
   return (
-    <PageContainer>
+    <Container>
       <ReferencePageHero
         crumbs={[
-          { label: getBodyPart(diagnosis.bodyPart)!.title, href: `/mam-diagnozu/${diagnosis.bodyPart}` },
+          {
+            label: getBodyPart(diagnosis.bodyPart)!.title,
+            href: `/mam-diagnozu/${diagnosis.bodyPart}`,
+          },
           { label: diagnosis.title },
         ]}
         title={diagnosis.title}
         description={diagnosis.summary}
       />
-      <article
-        className="md mx-auto max-w-3xl py-10 [&>h2:first-child]:mt-0"
-        dangerouslySetInnerHTML={{ __html: renderMarkdown(readDiagnosisMarkdown(slug)) }}
+      <Container
+        as="article"
+        size="reading"
+        className="md py-10 [&>h2:first-child]:mt-0"
+        dangerouslySetInnerHTML={{
+          __html: renderMarkdown(readDiagnosisMarkdown(slug)),
+        }}
       />
-      <aside className="reference-card mx-auto mb-6 flex max-w-3xl flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+      <Container as="aside" size="reading" className="reference-card mb-6 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-bold">Chcete posoudit svůj nález osobně?</p>
         <div className="flex shrink-0 flex-wrap gap-3">
-          <ShareButton path={`/diagnozy/${slug}`} title={diagnosis.title} emailEnabled={isEmailConfigured} />
-          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
+          <ShareButton
+            path={`/diagnozy/${slug}`}
+            title={diagnosis.title}
+            emailEnabled={isEmailConfigured}
+          />
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+          >
             Objednat se <ArrowUpRight aria-hidden="true" size={16} />
           </a>
         </div>
-      </aside>
-      <p className="mx-auto max-w-3xl text-xs leading-5 text-[#5d7380]">
-        Informace jsou obecné a nenahrazují individuální vyšetření ani pokyny operatéra.
-      </p>
-    </PageContainer>
+      </Container>
+      <Container as="p" size="reading" className="text-xs leading-5 text-[#5d7380]">
+        Informace jsou obecné a nenahrazují individuální vyšetření ani pokyny
+        operatéra.
+      </Container>
+    </Container>
   );
 }

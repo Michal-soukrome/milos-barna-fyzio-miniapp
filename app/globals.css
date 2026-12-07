@@ -38,10 +38,15 @@ button {
   outline-offset: 2px;
 }
 
+/* Stretch a section edge to edge from inside a page container
+   (put a <Container> inside it to re-align the content). */
+.full-bleed {
+  margin-inline: calc(50% - 50vw);
+}
+
 .reference-hero {
   position: relative;
   overflow: hidden;
-  margin-inline: calc(50% - 50vw);
   background: linear-gradient(145deg, #17394e, #0e2d42);
   color: white;
 }
