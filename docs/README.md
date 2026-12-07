@@ -24,8 +24,24 @@ Other pages: `/o-mne`, `/kontakt`, `/ochrana-osobnich-udaju`. The header has an
 | Hospitals and when they call | `HOSPITALS` in `content/data.ts` |
 | Downloadable PDFs | `public/dokumenty/` – the button appears once the file exists |
 | Booking link | `BOOKING_URL` in `content/data.ts` |
+| Contact details | `app/kontakt/page.tsx` |
+| Bio and career timeline | `app/o-mne/page.tsx` |
+| Privacy notice | `app/ochrana-osobnich-udaju/page.tsx` |
 
 Every page is statically generated, so content changes go live on the next deploy.
+
+## Before launch
+
+Placeholders show on the site as `[doplnit]` until they are filled in:
+
+- [ ] FN Motol: how many days before admission they call; phone numbers for Motol and Brandýs (`HOSPITALS`)
+- [ ] What the patient should do if nobody has called ("Zatím mi nikdo nevolal" tip)
+- [ ] Icing ("Ledování") tip text; crutch and brace details for knee and hip
+- [ ] Pre-op exam form as `public/dokumenty/zadost-o-predoperacni-vysetreni.pdf`
+- [ ] Address, phone and e-mail on `/kontakt` and `/ochrana-osobnich-udaju`
+- [ ] Real data in the `/o-mne` timeline
+- [ ] The doctor reviews the six texts in `content/diagnozy/`. They come from drafts that were
+      marked "k odbornému schválení" (for professional approval).
 
 ## Development
 

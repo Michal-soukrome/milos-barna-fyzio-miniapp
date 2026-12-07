@@ -87,7 +87,7 @@ export default function AboutMePage() {
               key={section.title}
               className="rounded-2xl border border-slate-200 bg-slate-50 p-5"
             >
-              <h2 className="font-serif-display text-xl text-slate-800">
+              <h2 className="font-extrabold text-xl text-slate-800">
                 {section.title}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -98,7 +98,7 @@ export default function AboutMePage() {
         </div>
 
         <div className="mt-12 border-t border-slate-200 pt-10">
-          <h2 className="font-serif-display text-2xl text-slate-800 sm:text-3xl">
+          <h2 className="font-extrabold text-2xl text-slate-800 sm:text-3xl">
             Vzdělání a praxe
           </h2>
           <Timeline items={timeline} />

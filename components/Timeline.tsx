@@ -64,7 +64,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
             className="grid grid-cols-[5.5rem_2.5rem_1fr] gap-x-3 sm:grid-cols-[8rem_2.5rem_1fr] sm:gap-x-5"
           >
             {/* Years */}
-            <p className="font-serif-display flex h-10 items-center justify-end whitespace-nowrap text-base text-blue-800 tabular-nums sm:text-xl">
+            <p className="font-extrabold flex h-10 items-center justify-end whitespace-nowrap text-base text-blue-800 tabular-nums sm:text-xl">
               {item.years}
             </p>
 
