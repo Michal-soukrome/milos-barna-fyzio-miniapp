@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Diagnosis } from "@/content/data";
+import { slugify } from "@/lib/assistant";
 
 export default function DiagnosisList({ diagnoses }: { diagnoses: Diagnosis[] }) {
   return (
@@ -17,7 +18,7 @@ export default function DiagnosisList({ diagnoses }: { diagnoses: Diagnosis[] })
           </>
         );
         return (
-          <li key={d.title}>
+          <li key={d.title} id={slugify(d.title)} className="scroll-mt-28 rounded-[20px] target:ring-2 target:ring-[#117c84]">
             {d.page ? (
               <Link href={`/diagnozy/${d.page}`} className="reference-card card-link block h-full p-5">
                 {body}
