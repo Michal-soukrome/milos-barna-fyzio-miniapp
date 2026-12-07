@@ -126,7 +126,7 @@ const INDEX: Entry[] = [
     kind: "tip" as const,
     title: t.title,
     subtitle: situationTitle(t.situation) + (t.bodyPart === "vse" ? "" : ` · ${partTitle(t.bodyPart)}`),
-    href: t.bodyPart === "vse" ? `/${t.situation}` : `/${t.situation}/${t.bodyPart}`,
+    href: `${t.bodyPart === "vse" ? `/${t.situation}` : `/${t.situation}/${t.bodyPart}`}#${slugify(t.title)}`,
     titleStems: tokenize(t.title),
     textStems: tokenize(t.text.replace(/[#*|[\]()_-]/g, " ")),
     bodyPart: t.bodyPart === "vse" ? undefined : t.bodyPart,

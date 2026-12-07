@@ -15,6 +15,26 @@ const WELCOME: Message = {
 const SUGGESTIONS = ["Bolí mě koleno", "Co potřebuji před operací?", "Jsem po operaci a mám otok"];
 
 /**
+ * Briefly outline the card a link points to (#anchor). CSS :target doesn't
+ * update on client-side navigation, so wait for the element and style it here.
+ */
+function highlightTarget(href: string) {
+  const id = href.split("#")[1];
+  if (!id) return;
+  let tries = 0;
+  const timer = window.setInterval(() => {
+    const el = document.getElementById(decodeURIComponent(id));
+    if (!el && ++tries < 40) return;
+    window.clearInterval(timer);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.style.transition = "box-shadow 0.4s";
+    el.style.boxShadow = "0 0 0 3px #117c84";
+    window.setTimeout(() => (el.style.boxShadow = ""), 2200);
+  }, 50);
+}
+
+/**
  * Floating site assistant. Answers come from lib/assistant.ts and are computed
  * in the browser – questions are never sent anywhere.
  */
@@ -69,7 +89,7 @@ export default function Assistant() {
                     <ul className="space-y-1.5">
                       {m.answer.links.map((l) => (
                         <li key={l.href}>
-                          <Link href={l.href} onClick={() => setOpen(false)} className="block rounded-xl border border-[#dfe9e8] bg-white px-3 py-2 hover:border-[#99d6d2]">
+                          <Link href={l.href} onClick={() => { setOpen(false); highlightTarget(l.href); }} className="block rounded-xl border border-[#dfe9e8] bg-white px-3 py-2 hover:border-[#99d6d2]">
                             <span className="block font-semibold text-[#096269]">{l.title}</span>
                             <span className="block text-xs text-[#5d7380]">{l.subtitle}</span>
                           </Link>

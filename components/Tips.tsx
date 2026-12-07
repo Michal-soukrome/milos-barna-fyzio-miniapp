@@ -1,5 +1,6 @@
 import { Download } from "lucide-react";
 import type { Tip } from "@/content/data";
+import { slugify } from "@/lib/assistant";
 import { publicFileExists, renderMarkdown } from "@/lib/markdown";
 
 export default function Tips({ tips }: { tips: Tip[] }) {
@@ -10,11 +11,12 @@ export default function Tips({ tips }: { tips: Tip[] }) {
       {tips.map((tip) => (
         <li
           key={tip.title}
-          className={
+          id={slugify(tip.title)}
+          className={`scroll-mt-28 target:ring-2 target:ring-[#117c84] ${
             tip.important
               ? "rounded-[20px] border border-rose-300 bg-rose-50 p-6 sm:p-7"
               : "reference-card p-6 sm:p-7"
-          }
+          }`}
         >
           <h3 className="text-xl font-bold">{tip.title}</h3>
           <div
