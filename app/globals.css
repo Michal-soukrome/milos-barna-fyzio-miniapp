@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --font-serif: Inter, "Segoe UI", Arial, sans-serif;
   --font-sans: Inter, "Segoe UI", Arial, sans-serif;
   --safe-area-inset-top: env(safe-area-inset-top, 0px);
   --safe-area-inset-right: env(safe-area-inset-right, 0px);
@@ -9,14 +8,23 @@
   --safe-area-inset-left: env(safe-area-inset-left, 0px);
 }
 
-html {
+html,
+body {
   background: #f6f9f8;
 }
 
 body {
-  background: #f6f9f8;
   color: #172d3d;
   font-family: var(--font-sans);
+}
+
+button {
+  @apply cursor-pointer;
+}
+
+:focus-visible {
+  @apply outline-2 outline-blue-600;
+  outline-offset: 2px;
 }
 
 .reference-hero {
@@ -52,6 +60,54 @@ body {
   background: white;
 }
 
+.card-link {
+  @apply transition hover:border-[#99d6d2] hover:shadow-lg;
+}
+
+.btn-primary {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#117c84] px-5 text-sm font-bold text-white hover:bg-[#096269];
+}
+
+.btn-secondary {
+  @apply inline-flex min-h-12 items-center justify-center rounded-xl border border-[#ccdadd] bg-white px-5 text-sm font-bold hover:bg-[#e9f4f2];
+}
+
+/* Rendered Markdown (diagnosis texts and tips) */
+.md {
+  @apply text-[15px] leading-7 text-[#31525d];
+}
+.md > * + * {
+  @apply mt-4;
+}
+.md h2 {
+  @apply mt-10 text-2xl font-extrabold tracking-tight text-[#172d3d];
+}
+.md h3 {
+  @apply mt-7 text-lg font-bold text-[#172d3d];
+}
+.md ul {
+  @apply list-disc space-y-1 pl-6;
+}
+.md ol {
+  @apply list-decimal space-y-1 pl-6;
+}
+.md a {
+  @apply font-semibold text-[#096269] underline;
+}
+.md strong {
+  @apply text-[#172d3d];
+}
+.md table {
+  @apply w-full text-left text-sm;
+}
+.md th,
+.md td {
+  @apply border-b border-[#dfe9e8] py-2 pr-4 align-top;
+}
+.md hr {
+  @apply my-8 border-[#dfe9e8];
+}
+
 .safe-area-inline {
   padding-inline: max(1.25rem, var(--safe-area-inset-left))
     max(1.25rem, var(--safe-area-inset-right));
@@ -68,20 +124,11 @@ body {
   padding-bottom: calc(0.75rem + var(--safe-area-inset-bottom));
 }
 
-.privacy-consent-panel {
-  inset-inline-start: max(1rem, var(--safe-area-inset-left));
-  inset-inline-end: max(1rem, var(--safe-area-inset-right));
-  bottom: max(1rem, var(--safe-area-inset-bottom));
-  width: auto;
-  border-radius: 1rem;
-}
-
-button {
-  @apply cursor-pointer;
-}
-
-.font-serif-display {
-  font-family: var(--font-serif);
+@media (min-width: 640px) {
+  .safe-area-inline {
+    padding-inline: max(2rem, var(--safe-area-inset-left))
+      max(2rem, var(--safe-area-inset-right));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -93,68 +140,7 @@ button {
 
 @media print {
   body > div > header,
-  body > div > footer,
-  .no-print {
+  body > div > footer {
     display: none !important;
-  }
-}
-
-:focus-visible {
-  @apply outline-2 outline-blue-600;
-  outline-offset: 2px;
-}
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-}
-
-.topic-card {
-  animation: rise-in 420ms ease both;
-}
-
-.topic-card:nth-child(2) {
-  animation-delay: 45ms;
-}
-.topic-card:nth-child(3) {
-  animation-delay: 90ms;
-}
-.topic-card:nth-child(4) {
-  animation-delay: 135ms;
-}
-.topic-card:nth-child(5) {
-  animation-delay: 180ms;
-}
-.topic-card:nth-child(6) {
-  animation-delay: 225ms;
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 760px) {
-  .dashboard-grid {
-    display: block;
-  }
-}
-
-@media (max-width: 639px) {
-  .patient-navigator-action-bar {
-    padding-bottom: calc(0.75rem + var(--safe-area-inset-bottom));
-  }
-}
-
-@media (min-width: 640px) {
-  .safe-area-inline {
-    padding-inline: max(2rem, var(--safe-area-inset-left))
-      max(2rem, var(--safe-area-inset-right));
   }
 }

@@ -8,10 +8,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## Sanity CMS documentation
+## Keep it simple
 
-Whenever you change Sanity CMS rules or behavior—including schemas, content
-types, fields, validation, or review and publishing workflows—update
-`PRUVODCE-SPRAVOU-OBSAHU.md` in the same change so the client handbook matches
-the actual Studio. Check the handbook against the changed CMS behavior before
-finishing.
+The site is deliberately small (see `docs/README.md`). All content lives in
+`content/data.ts` and `content/diagnozy/*.md` — no CMS, no API routes, no
+database. Do not add features beyond the patient flow without being asked.

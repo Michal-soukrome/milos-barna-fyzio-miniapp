@@ -59,7 +59,7 @@ const timeline: TimelineItem[] = [
 export default function AboutMePage() {
   return (
     <PageContainer>
-      <ReferencePageHero label="O mně" title="MUDr. Miloš Barna, Ph.D." description="Srozumitelně před zákrokem i po něm." />
+      <ReferencePageHero crumbs={[{ label: "O mně" }]} title="MUDr. Miloš Barna, Ph.D." description="Srozumitelně před zákrokem i po něm." />
       <section className="mt-8 rounded-3xl border border-[#dfe9e8] bg-white p-6 sm:p-10">
         <div className="grid gap-8 md:grid-cols-[minmax(0,280px)_1fr] md:items-center">
           <Image
