@@ -111,7 +111,10 @@ function EmailForm({ path }: { path: string }) {
       <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
         <input name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <p className="mt-3 text-xs leading-5 text-slate-500">Adresu předáme službě Resend jen pro doručení zprávy. E-mail obsahuje pouze odkaz.</p>
+      <p className="mt-3 text-xs leading-5 text-slate-500">
+        E-mail doručí služba Resend (USA), která uvidí adresu i odkaz – z odkazu může být patrné zdravotní téma.
+        Nechcete-li to, použijte QR kód. <a href="/ochrana-osobnich-udaju" className="underline">Více o zpracování údajů</a>
+      </p>
       <button type="submit" disabled={state === "sending"} className="btn-primary mt-3 w-full disabled:opacity-60">
         {state === "sending" ? "Odesílám…" : "Odeslat"}
       </button>

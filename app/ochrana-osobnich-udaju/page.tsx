@@ -21,10 +21,19 @@ export default function PrivacyPage() {
           údaje potřebné k doručení stránky a ochraně služby, například IP adresa, čas požadavku a informace
           o prohlížeči. Právním základem je oprávněný zájem na provozu a zabezpečení webu.
         </p>
+        <h2>Odeslání odkazu e-mailem</h2>
         <p>
-          Pokud si necháte poslat odkaz na stránku e-mailem, zpracujeme zadanou e-mailovou adresu jen za
-          účelem doručení zprávy. E-mail doručuje služba Resend; adresu neukládáme a nepoužíváme ji
-          k ničemu jinému. Právním základem je vyřízení vaší žádosti.
+          Pokud si necháte poslat odkaz na stránku e-mailem, zpracujeme zadanou e-mailovou adresu a odkaz na
+          vybranou stránku. E-mail doručuje služba Resend (Resend, Inc., USA). Odkaz obsahuje adresu stránky,
+          ze které může být patrné téma, například název diagnózy nebo „po operaci kolene“. Resend tak může
+          zjistit, že na danou e-mailovou adresu byl zaslán odkaz na určité zdravotní téma.
+        </p>
+        <p>
+          My adresu ani odkaz neukládáme a nepoužíváme k ničemu jinému. Resend může vést záznamy o odeslaných
+          zprávách (adresát, čas, obsah) po dobu a za podmínek stanovených v jeho smluvních podmínkách; může
+          přitom docházet k předání údajů mimo Evropský hospodářský prostor. Zadáním adresy a odesláním
+          s tímto zpracováním souhlasíte. Pokud si to nepřejete, použijte místo e-mailu QR kód, který se
+          zpracovává jen ve vašem zařízení.
         </p>
         <p>
           Objednání probíhá na externím portálu Návštěva lékaře, který zpracovává údaje podle vlastních
