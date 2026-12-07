@@ -57,3 +57,13 @@ email sharing (Resend) and several more sections. Those were removed to keep the
 simple. The full Sanity dataset (180 diagnoses, including foot, spine and wrist, which are
 out of scope now) is archived in `sanity-archive/`, and the old code is in git history
 before the `simplify-flow` branch.
+
+Worth reusing later: **QR code and e-mail sharing** of a page. The last commit with them is
+`26e45cf`; restore with `git show 26e45cf:<path>`:
+
+- `components/GuideShareButton.tsx` – QR code (`qrcode.react`) plus the e-mail form
+- `app/api/send/route.ts` – sends a link-only e-mail via Resend; validates input, 2 KB body
+  limit, honeypot, Vercel Firewall rate limit `patient-guide-email` (fails closed without it)
+- The privacy notice text for Resend in `app/ochrana-osobnich-udaju/page.tsx`
+
+Needs `RESEND_API_KEY`, `SEND_FROM_EMAIL`, `APP_URL` and `npm i resend qrcode.react @vercel/firewall`.
