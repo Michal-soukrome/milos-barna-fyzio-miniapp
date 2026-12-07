@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import DiagnosisList from "@/components/DiagnosisList";
 import PageContainer from "@/components/PageContainer";
 import ReferencePageHero from "@/components/ReferencePageHero";
+import ShareButton from "@/components/ShareButton";
+import { isEmailConfigured } from "@/lib/site-paths";
 import Tips from "@/components/Tips";
 import {
   BODY_PARTS,
@@ -51,6 +53,13 @@ export default async function BodyPartPage({ params }: Props) {
         title={`${situation.title} · ${part.title}`}
         description={situation.question}
       />
+      <div className="flex justify-end pt-6">
+        <ShareButton
+          path={`/${situation.slug}/${part.slug}`}
+          title={`${situation.title} · ${part.title}`}
+          emailEnabled={isEmailConfigured}
+        />
+      </div>
 
       {tips.length > 0 && (
         <section className="py-10">

@@ -14,13 +14,17 @@ export default function PrivacyPage() {
 
         <h2>Jaké údaje zpracováváme</h2>
         <p>
-          Web je čistě informační. Neobsahuje formuláře, nevyžaduje registraci a nepoužívá analytické ani
-          reklamní cookies.
+          Web je informační. Nevyžaduje registraci a nepoužívá analytické ani reklamní cookies.
         </p>
         <p>
           Při návštěvě mohou být v technických záznamech poskytovatele hostingu (Vercel) krátkodobě zpracovány
           údaje potřebné k doručení stránky a ochraně služby, například IP adresa, čas požadavku a informace
           o prohlížeči. Právním základem je oprávněný zájem na provozu a zabezpečení webu.
+        </p>
+        <p>
+          Pokud si necháte poslat odkaz na stránku e-mailem, zpracujeme zadanou e-mailovou adresu jen za
+          účelem doručení zprávy. E-mail doručuje služba Resend; adresu neukládáme a nepoužíváme ji
+          k ničemu jinému. Právním základem je vyřízení vaší žádosti.
         </p>
         <p>
           Objednání probíhá na externím portálu Návštěva lékaře, který zpracovává údaje podle vlastních

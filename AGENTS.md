@@ -11,5 +11,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Keep it simple
 
 The site is deliberately small (see `docs/README.md`). All content lives in
-`content/data.ts` and `content/diagnozy/*.md` — no CMS, no API routes, no
-database. Do not add features beyond the patient flow without being asked.
+`content/data.ts` and `content/diagnozy/*.md` — no CMS, no database. The only
+API route is the optional e-mail sharing (`app/api/send`). Do not add features beyond the patient flow without being asked.

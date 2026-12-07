@@ -3,6 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import PageContainer from "@/components/PageContainer";
 import ReferencePageHero from "@/components/ReferencePageHero";
+import ShareButton from "@/components/ShareButton";
+import { isEmailConfigured } from "@/lib/site-paths";
 import { BOOKING_URL, DIAGNOSES, getBodyPart } from "@/content/data";
 import { readDiagnosisMarkdown, renderMarkdown } from "@/lib/markdown";
 
@@ -40,9 +42,12 @@ export default async function DiagnosisPage({ params }: Props) {
       />
       <aside className="reference-card mx-auto mb-6 flex max-w-3xl flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-bold">Chcete posoudit svůj nález osobně?</p>
-        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-primary shrink-0">
-          Objednat se <ArrowUpRight aria-hidden="true" size={16} />
-        </a>
+        <div className="flex shrink-0 flex-wrap gap-3">
+          <ShareButton path={`/diagnozy/${slug}`} title={diagnosis.title} emailEnabled={isEmailConfigured} />
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
+            Objednat se <ArrowUpRight aria-hidden="true" size={16} />
+          </a>
+        </div>
       </aside>
       <p className="mx-auto max-w-3xl text-xs leading-5 text-[#5d7380]">
         Informace jsou obecné a nenahrazují individuální vyšetření ani pokyny operatéra.

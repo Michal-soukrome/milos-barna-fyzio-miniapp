@@ -1,7 +1,7 @@
 # MUDr. Miloš Barna – informace pro pacienty
 
-A small static Czech website for orthopaedic patients (knee, hip, shoulder). No CMS, no
-database, no API routes, no environment variables.
+A small static Czech website for orthopaedic patients (knee, hip, shoulder). No CMS and no
+database. The only server code is the optional e-mail sharing route.
 
 ## Patient flow
 
@@ -29,6 +29,21 @@ Other pages: `/o-mne`, `/kontakt`, `/ochrana-osobnich-udaju`. The header has an
 | Privacy notice | `app/ochrana-osobnich-udaju/page.tsx` |
 
 Every page is statically generated, so content changes go live on the next deploy.
+
+## Sharing (QR code and e-mail)
+
+Diagnosis pages and situation + body-part pages have a **Sdílet** button
+(`components/ShareButton.tsx`), for example so the doctor can show a patient the QR code in
+the office.
+
+- **QR code** always works and needs no configuration.
+- **E-mail** (`app/api/send/route.ts`) sends a link-only message via Resend. The tab appears
+  only when `RESEND_API_KEY`, `SEND_FROM_EMAIL` and `APP_URL` are set at build time (see
+  `.env.example`). The route accepts only the site's own pages (`lib/site-paths.ts`), has a
+  2 KB body limit and a honeypot field, and uses the Vercel Firewall rate-limit rule
+  `patient-guide-email`. On Vercel it fails closed (503) until that rule exists; about
+  5 requests per minute per IP is a sensible limit.
+- To remove sharing from a page, delete its `<ShareButton … />` line.
 
 ## Before launch
 
@@ -58,12 +73,4 @@ simple. The full Sanity dataset (180 diagnoses, including foot, spine and wrist,
 out of scope now) is archived in `sanity-archive/`, and the old code is in git history
 before the `simplify-flow` branch.
 
-Worth reusing later: **QR code and e-mail sharing** of a page. The last commit with them is
-`26e45cf`; restore with `git show 26e45cf:<path>`:
-
-- `components/GuideShareButton.tsx` – QR code (`qrcode.react`) plus the e-mail form
-- `app/api/send/route.ts` – sends a link-only e-mail via Resend; validates input, 2 KB body
-  limit, honeypot, Vercel Firewall rate limit `patient-guide-email` (fails closed without it)
-- The privacy notice text for Resend in `app/ochrana-osobnich-udaju/page.tsx`
-
-Needs `RESEND_API_KEY`, `SEND_FROM_EMAIL`, `APP_URL` and `npm i resend qrcode.react @vercel/firewall`.
+QR code and e-mail sharing were kept (see "Sharing" above).

@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --font-sans: Inter, "Segoe UI", Arial, sans-serif;
+  --font-sans: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
   --safe-area-inset-top: env(safe-area-inset-top, 0px);
   --safe-area-inset-right: env(safe-area-inset-right, 0px);
   --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
@@ -13,9 +14,19 @@ body {
   background: #f6f9f8;
 }
 
+main {
+  overflow-x: clip;
+}
+
 body {
   color: #172d3d;
   font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 button {
