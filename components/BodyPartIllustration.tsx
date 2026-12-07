@@ -7,10 +7,10 @@ export default function BodyPartIllustration({
 }) {
   return (
     // Desktop only: on phones the list above is quicker and the drawing just adds scrolling.
-    <figure className="hidden lg:block">
+    <figure className="hidden md:block">
       <svg
         aria-labelledby="body-map-title body-map-description"
-        className="mx-auto block h-128 w-full"
+        className="mx-auto block h-112 w-full lg:h-128"
         role="group"
         viewBox="0 0 360 530"
       >

@@ -32,11 +32,11 @@ export default async function SituationPage({ params }: Props) {
 
       {/* Full-bleed band, same technique as .reference-hero */}
       <section className="mx-[calc(50%-50vw)] bg-[#e6f4f2]">
-        <div className="safe-area-inline mx-auto grid w-full max-w-7xl items-start gap-10 py-10 lg:grid-cols-2 lg:py-14">
-          <div className="lg:self-center">
+        <div className="safe-area-inline mx-auto grid w-full max-w-7xl items-start gap-10 py-10 md:grid-cols-2 lg:py-14">
+          <div className="md:self-center">
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Které části těla se to týká?</h2>
-            <p className="mt-2 text-[#5d7380]">Vyberte oblast<span className="hidden lg:inline"> v seznamu nebo klikněte na kloub</span>.</p>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            <p className="mt-2 text-[#5d7380]">Vyberte oblast<span className="hidden md:inline"> v seznamu nebo klikněte na kloub</span>.</p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
               {[...BODY_PARTS, UNKNOWN_PART].map((part) => (
                 <li key={part.slug}>
                   <Link href={`/${situation.slug}/${part.slug}`} className="reference-card card-link flex min-h-20 items-center justify-between p-5 text-lg font-bold">
