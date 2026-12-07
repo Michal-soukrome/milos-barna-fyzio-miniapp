@@ -1,13 +1,13 @@
 import Link from "next/link";
 
-type Crumb = { label: string; href?: string };
+type Crumb = { label: string; href: string };
 
 export default function ReferencePageHero({
   crumbs,
   title,
   description,
 }: {
-  crumbs: Crumb[];
+  crumbs: [...Crumb[], { label: string; href?: never }];
   title: string;
   description?: string;
 }) {
