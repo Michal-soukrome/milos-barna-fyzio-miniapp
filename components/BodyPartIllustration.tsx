@@ -6,10 +6,11 @@ export default function BodyPartIllustration({
   situationSlug: string;
 }) {
   return (
-    <figure className="mx-auto w-full max-w-xs rounded-3xl bg-[#e6f4f2] p-4 lg:max-w-none">
+    // Desktop only: on phones the list above is quicker and the drawing just adds scrolling.
+    <figure className="hidden lg:block">
       <svg
         aria-labelledby="body-map-title body-map-description"
-        className="block h-auto w-full"
+        className="mx-auto block h-128 w-full"
         role="group"
         viewBox="0 0 360 530"
       >
@@ -74,7 +75,7 @@ export default function BodyPartIllustration({
             strokeLinecap="round"
             strokeWidth="2"
           />
-          <text x="220" y="129">
+          <text className="body-map-label" x="220" y="129">
             Rameno
           </text>
         </Link>
@@ -105,7 +106,7 @@ export default function BodyPartIllustration({
             strokeLinecap="round"
             strokeWidth="2"
           />
-          <text x="220" y="255">
+          <text className="body-map-label" x="220" y="255">
             Kyčel
           </text>
         </Link>
@@ -122,21 +123,21 @@ export default function BodyPartIllustration({
             stroke="#117c84"
             strokeWidth="3"
           >
-            <circle cx="132" cy="368" r="9" />
-            <circle cx="148" cy="368" r="9" />
+            <circle cx="131" cy="368" r="7" />
+            <circle cx="149" cy="368" r="7" />
           </g>
           <g fill="#117c84">
-            <circle cx="132" cy="368" r="3" />
-            <circle cx="148" cy="368" r="3" />
+            <circle cx="131" cy="368" r="2.5" />
+            <circle cx="149" cy="368" r="2.5" />
           </g>
           <path
-            d="M158 368h55"
+            d="M157 368h56"
             fill="none"
             stroke="#117c84"
             strokeLinecap="round"
             strokeWidth="2"
           />
-          <text x="220" y="372">
+          <text className="body-map-label" x="220" y="372">
             Koleno
           </text>
         </Link>

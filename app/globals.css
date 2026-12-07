@@ -70,6 +70,12 @@ button {
   cursor: pointer;
 }
 
+.body-map-label {
+  fill: #123247;
+  font-size: 18px;
+  font-weight: 700;
+}
+
 .body-map-link:hover text,
 .body-map-link:focus-visible text {
   fill: #096269;
