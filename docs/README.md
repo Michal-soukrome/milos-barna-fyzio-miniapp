@@ -40,8 +40,7 @@ Placeholders show on the site as `[doplnit]` until they are filled in:
 - [ ] Pre-op exam form as `public/dokumenty/zadost-o-predoperacni-vysetreni.pdf`
 - [ ] Address, phone and e-mail on `/kontakt` and `/ochrana-osobnich-udaju`
 - [ ] Real data in the `/o-mne` timeline
-- [ ] The doctor reviews the six texts in `content/diagnozy/`. They come from drafts that were
-      marked "k odbornému schválení" (for professional approval).
+- [ ] Final check of all texts with the doctor
 
 ## Development
 
