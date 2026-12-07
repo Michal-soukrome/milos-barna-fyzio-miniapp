@@ -21,6 +21,11 @@ export default function PrivacyPage() {
           údaje potřebné k doručení stránky a ochraně služby, například IP adresa, čas požadavku a informace
           o prohlížeči. Právním základem je oprávněný zájem na provozu a zabezpečení webu.
         </p>
+        <p>
+          Asistent v pravém dolním rohu vyhledává odpověď přímo ve vašem prohlížeči. Text dotazu se
+          nikam neodesílá ani neukládá.
+        </p>
+
         <h2>Odeslání odkazu e-mailem</h2>
         <p>
           Pokud si necháte poslat odkaz na stránku e-mailem, zpracujeme zadanou e-mailovou adresu a odkaz na

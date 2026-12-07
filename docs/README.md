@@ -30,6 +30,22 @@ Other pages: `/o-mne`, `/kontakt`, `/ochrana-osobnich-udaju`. The header has an
 
 Every page is statically generated, so content changes go live on the next deploy.
 
+## Assistant (chat bubble)
+
+The bubble in the bottom-right corner (`components/Assistant.tsx`) answers free-text questions
+with fixed phrases and links to existing content. It covers diagnoses (detail pages or anchors
+in the lists), tips, and the situation + body-part pages. When nothing matches, it offers
+Kontakt and Objednat se. It also always shows 155/112.
+
+- **No AI and no server:** matching runs in the visitor's browser (`lib/assistant.ts`), so
+  questions are never sent anywhere.
+- **New content is picked up automatically** from `content/data.ts`.
+- **Tuning:** if real questions miss, add lay words to `SYNONYMS` (e.g. "vyklou" → "luxace") or
+  body-part words to `BODY_PART_TRIGGERS` in `lib/assistant.ts`. All words are lowercase
+  without diacritics and match as word beginnings.
+- **Upgrade path:** to add smarter matching later (e.g. Cloudflare embeddings), replace
+  `answer()`. The UI depends only on its return type.
+
 ## Sharing (QR code and e-mail)
 
 Diagnosis pages and situation + body-part pages have a **Sdílet** button

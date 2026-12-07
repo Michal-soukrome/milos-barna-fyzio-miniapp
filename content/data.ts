@@ -49,7 +49,11 @@ export const UNKNOWN_PART = { slug: "nevim", title: "Nevím přesně" } as const
 // ---------------------------------------------------------------------------
 // Nemocnice: kdy volají ohledně nástupu k operaci
 
-export const HOSPITALS: { name: string; callsDaysBefore: string; phone?: string }[] = [
+export const HOSPITALS: {
+  name: string;
+  callsDaysBefore: string;
+  phone?: string;
+}[] = [
   { name: "FN Motol", callsDaysBefore: "[doplnit]" },
   { name: "ISCARE", callsDaysBefore: "14 dní", phone: "+420 234 770 100" },
   { name: "Nemocnice Brandýs", callsDaysBefore: "3 dny" },
@@ -70,61 +74,312 @@ export type Diagnosis = {
 
 export const DIAGNOSES: Diagnosis[] = [
   // Koleno
-  { bodyPart: "koleno", title: "Artróza kolenního kloubu (gonartróza)", summary: "Degenerativní onemocnění chrupavky a kloubu s bolestí při zátěži, ztuhlostí a omezením pohybu." },
-  { bodyPart: "koleno", title: "Bakerova cysta", summary: "Výchlipka kloubního pouzdra v podkolení, tlak a bolest při plné flexi." },
-  { bodyPart: "koleno", title: "Bursitida kolene", summary: "Zánět burzy (prepatelární, infrapatelární, pes anserinus) s lokálním otokem a bolestí." },
-  { bodyPart: "koleno", title: "Chondromalacie čéšky", summary: "Změkčení a poškození chrupavky na zadní ploše čéšky." },
-  { bodyPart: "koleno", title: "Femoropatelární bolestivý syndrom", summary: "Bolest v přední části kolene při dřepu, chůzi do schodů a delším sedu." },
-  { bodyPart: "koleno", title: "Luxace čéšky / patelofemorální nestabilita", summary: "Opakované vyskočení čéšky ze žlábku, často u mladých žen." },
-  { bodyPart: "koleno", title: "Léze laterálního kolaterálního vazu", summary: "Poranění při varózním stresu, často v kombinaci s poraněním zadního rohu kloubního pouzdra." },
-  { bodyPart: "koleno", title: "Léze mediálního kolaterálního vazu", summary: "Poranění při valgózním stresu, bolest na vnitřní straně kolene." },
-  { bodyPart: "koleno", title: "Léze menisku (mediálního / laterálního)", summary: "Bolest v kloubní štěrbině, zaklesávání, výpotek, často po rotačním traumatu.", page: "leze-menisku-medialniho-lateralniho" },
-  { bodyPart: "koleno", title: "Léze předního zkříženého vazu (LCA)", summary: "Nejčastěji sportovní úraz s pocitem nestability a „podklesávání“ kolene.", page: "leze-predniho-zkrizeneho-vazu-lca" },
-  { bodyPart: "koleno", title: "Léze zadního zkříženého vazu (LCP)", summary: "Vzniká nárazem na přední stranu bérce při flexi kolene, bolest a zadní nestabilita." },
-  { bodyPart: "koleno", title: "Osgood-Schlatterova choroba", summary: "Bolestivá apofyzitida tuberositas tibiae v období růstu." },
-  { bodyPart: "koleno", title: "Osteonekróza kolene", summary: "Porucha prokrvení kosti s náhlou, noční bolestí." },
-  { bodyPart: "koleno", title: "Postižení chrupavky kolene (chondropatie, osteochondrální léze)", summary: "Lokální poškození chrupavky s bolestí při zátěži a výpotky.", page: "postizeni-chrupavky-kolene-chondropatie-osteochondralni-leze" },
-  { bodyPart: "koleno", title: "Syndrom iliotibiálního traktu (runner’s knee)", summary: "Bolest zevní strany kolene u běžců a cyklistů." },
-  { bodyPart: "koleno", title: "Syndrom tukového tělesa (Hoffova choroba)", summary: "Zduření a útlak Hoffova tělesa s bolestí při extenzi." },
-  { bodyPart: "koleno", title: "Tendinopatie patelární šlachy (jumper’s knee)", summary: "Přetížení šlachy pod čéškou, typické u skokanských sportů." },
-  { bodyPart: "koleno", title: "Zlomeniny kolenní oblasti", summary: "Zlomeniny čéšky, tibiálního plató nebo distálního femuru." },
-  { bodyPart: "koleno", afterSurgery: true, title: "Stav po operaci menisku", summary: "Rehabilitace po resekci nebo sutuře, odlišná zátěžová omezení podle typu zákroku.", page: "leze-menisku-medialniho-lateralniho" },
-  { bodyPart: "koleno", afterSurgery: true, title: "Stav po rekonstrukci LCA", summary: "Postupná progrese od mobility a kontroly otoku k plné zátěži a návratu ke sportu.", page: "leze-predniho-zkrizeneho-vazu-lca" },
-  { bodyPart: "koleno", afterSurgery: true, title: "Stav po endoprotéze kolene", summary: "Rehabilitace po náhradě kloubu, režimová opatření, obnova hybnosti a síly." },
+  {
+    bodyPart: "koleno",
+    title: "Artróza kolenního kloubu (gonartróza)",
+    summary:
+      "Degenerativní onemocnění chrupavky a kloubu s bolestí při zátěži, ztuhlostí a omezením pohybu.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Bakerova cysta",
+    summary:
+      "Výchlipka kloubního pouzdra v podkolení, tlak a bolest při plné flexi.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Bursitida kolene",
+    summary:
+      "Zánět burzy (prepatelární, infrapatelární, pes anserinus) s lokálním otokem a bolestí.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Chondromalacie čéšky",
+    summary: "Změkčení a poškození chrupavky na zadní ploše čéšky.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Femoropatelární bolestivý syndrom",
+    summary:
+      "Bolest v přední části kolene při dřepu, chůzi do schodů a delším sedu.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Luxace čéšky / patelofemorální nestabilita",
+    summary: "Opakované vyskočení čéšky ze žlábku, často u mladých žen.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Léze laterálního kolaterálního vazu",
+    summary:
+      "Poranění při varózním stresu, často v kombinaci s poraněním zadního rohu kloubního pouzdra.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Léze mediálního kolaterálního vazu",
+    summary: "Poranění při valgózním stresu, bolest na vnitřní straně kolene.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Léze menisku (mediálního / laterálního)",
+    summary:
+      "Bolest v kloubní štěrbině, zaklesávání, výpotek, často po rotačním traumatu.",
+    page: "leze-menisku-medialniho-lateralniho",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Léze předního zkříženého vazu (LCA)",
+    summary:
+      "Nejčastěji sportovní úraz s pocitem nestability a „podklesávání“ kolene.",
+    page: "leze-predniho-zkrizeneho-vazu-lca",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Léze zadního zkříženého vazu (LCP)",
+    summary:
+      "Vzniká nárazem na přední stranu bérce při flexi kolene, bolest a zadní nestabilita.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Osgood-Schlatterova choroba",
+    summary: "Bolestivá apofyzitida tuberositas tibiae v období růstu.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Osteonekróza kolene",
+    summary: "Porucha prokrvení kosti s náhlou, noční bolestí.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Postižení chrupavky kolene (chondropatie, osteochondrální léze)",
+    summary: "Lokální poškození chrupavky s bolestí při zátěži a výpotky.",
+    page: "postizeni-chrupavky-kolene-chondropatie-osteochondralni-leze",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Syndrom iliotibiálního traktu (runner’s knee)",
+    summary: "Bolest zevní strany kolene u běžců a cyklistů.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Syndrom tukového tělesa (Hoffova choroba)",
+    summary: "Zduření a útlak Hoffova tělesa s bolestí při extenzi.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Tendinopatie patelární šlachy (jumper’s knee)",
+    summary: "Přetížení šlachy pod čéškou, typické u skokanských sportů.",
+  },
+  {
+    bodyPart: "koleno",
+    title: "Zlomeniny kolenní oblasti",
+    summary: "Zlomeniny čéšky, tibiálního plató nebo distálního femuru.",
+  },
+  {
+    bodyPart: "koleno",
+    afterSurgery: true,
+    title: "Stav po operaci menisku",
+    summary:
+      "Rehabilitace po resekci nebo sutuře, odlišná zátěžová omezení podle typu zákroku.",
+    page: "leze-menisku-medialniho-lateralniho",
+  },
+  {
+    bodyPart: "koleno",
+    afterSurgery: true,
+    title: "Stav po rekonstrukci LCA",
+    summary:
+      "Postupná progrese od mobility a kontroly otoku k plné zátěži a návratu ke sportu.",
+    page: "leze-predniho-zkrizeneho-vazu-lca",
+  },
+  {
+    bodyPart: "koleno",
+    afterSurgery: true,
+    title: "Stav po endoprotéze kolene",
+    summary:
+      "Rehabilitace po náhradě kloubu, režimová opatření, obnova hybnosti a síly.",
+  },
 
   // Kyčel
-  { bodyPart: "kycel", title: "Artróza kyčelního kloubu (koxartróza)", summary: "Degenerace chrupavky s bolestí v třísle, omezenou vnitřní rotací a ztuhlostí." },
-  { bodyPart: "kycel", title: "Avaskulární nekróza hlavice femuru", summary: "Odumírání kosti hlavice s progresí do kolapsu a artrózy." },
-  { bodyPart: "kycel", title: "Dysplazie kyčle", summary: "Nedostatečné krytí hlavice jamkou, předčasná artróza a nestabilita." },
-  { bodyPart: "kycel", title: "Epifyzeolýza hlavice femuru", summary: "Posun růstové štěrbiny u adolescentů, urgentní ortopedický stav." },
-  { bodyPart: "kycel", title: "Femoroacetabulární impingement (FAI)", summary: "Abnormální tvar hlavice nebo jamky způsobující střet kostí a bolest při flexi a rotaci." },
-  { bodyPart: "kycel", title: "Léze labra acetabula", summary: "Roztržení labra s bolestí, lupáním nebo zaklesáváním v kyčli." },
-  { bodyPart: "kycel", title: "Perthesova choroba", summary: "Dětská avaskulární nekróza hlavice femuru, kulhání a bolest kyčle či kolene." },
-  { bodyPart: "kycel", title: "Syndrom lupavé kyčle (coxa saltans)", summary: "Slyšitelné či hmatné přeskakování šlach (iliotibiální trakt, iliopsoas)." },
-  { bodyPart: "kycel", title: "Syndrom piriformis", summary: "Tlak m. piriformis na n. ischiadicus s bolestí hýždě a propagací do dolní končetiny." },
-  { bodyPart: "kycel", title: "Tendinopatie adduktorů", summary: "Bolest na vnitřní straně stehna a v třísle při zátěži a sprintech." },
-  { bodyPart: "kycel", title: "Tendinopatie hamstringů (proximální)", summary: "Bolest u sedací kosti při sedu, předklonu a běhu." },
-  { bodyPart: "kycel", title: "Trochanterická bolestivá burzitida / gluteální tendinopatie", summary: "Bolest zevní strany kyčle, zhoršená ležením na boku." },
-  { bodyPart: "kycel", title: "Zlomenina krčku femuru", summary: "Častá zlomenina seniorů po pádu, bolest v třísle a nemožnost zátěže." },
-  { bodyPart: "kycel", afterSurgery: true, title: "Stav po endoprotéze kyčle", summary: "Pooperační rehabilitace, režimová opatření a zátěžová progrese." },
+  {
+    bodyPart: "kycel",
+    title: "Artróza kyčelního kloubu (koxartróza)",
+    summary:
+      "Degenerace chrupavky s bolestí v třísle, omezenou vnitřní rotací a ztuhlostí.",
+  },
+  {
+    bodyPart: "kycel",
+    title: "Avaskulární nekróza hlavice femuru",
+    summary: "Odumírání kosti hlavice s progresí do kolapsu a artrózy.",
+  },
+  {
+    bodyPart: "kycel",
+    title: "Dysplazie kyčle",
+    summary:
+      "Nedostatečné krytí hlavice jamkou, předčasná artróza a nestabilita.",
+  },
+  {
+    bodyPart: "kycel",
+    title: "Epifyzeolýza hlavice femuru",
+    summary: "Posun růstové štěrbiny u adolescentů, urgentní ortopedický stav.",
+  },
+  {
+    bodyPart: "kycel",
+    title: "Femoroacetabulární impingement (FAI)",
+    summary:
+      "Abnormální tvar hlavice nebo jamky způsobující střet kostí a bolest při flexi a rotaci.",
+  },
+  {
+    bodyPart: "kycel",
+    title: "Léze labra acetabula",
+    summary: "Roztržení labra s bolestí, lupáním nebo zaklesáváním v kyčli.",
+  },
+  {
+    bodyPart: "kycel",
+    title: "Perthesova choroba",
+    summary:
+      "Dětská avaskulární nekróza hlavice femuru, kulhání a bolest kyčle či kolene.",
+  },
+  {
+    bodyPart: "kycel",
+    title: "Syndrom lupavé kyčle (coxa saltans)",
+    summary:
+      "Slyšitelné či hmatné přeskakování šlach (iliotibiální trakt, iliopsoas).",
+  },
+  {
+    bodyPart: "kycel",
+    title: "Syndrom piriformis",
+    summary:
+      "Tlak m. piriformis na n. ischiadicus s bolestí hýždě a propagací do dolní končetiny.",
+  },
+  {
+    bodyPart: "kycel",
+    title: "Tendinopatie adduktorů",
+    summary:
+      "Bolest na vnitřní straně stehna a v třísle při zátěži a sprintech.",
+  },
+  {
+    bodyPart: "kycel",
+    title: "Tendinopatie hamstringů (proximální)",
+    summary: "Bolest u sedací kosti při sedu, předklonu a běhu.",
+  },
+  {
+    bodyPart: "kycel",
+    title: "Trochanterická bolestivá burzitida / gluteální tendinopatie",
+    summary: "Bolest zevní strany kyčle, zhoršená ležením na boku.",
+  },
+  {
+    bodyPart: "kycel",
+    title: "Zlomenina krčku femuru",
+    summary:
+      "Častá zlomenina seniorů po pádu, bolest v třísle a nemožnost zátěže.",
+  },
+  {
+    bodyPart: "kycel",
+    afterSurgery: true,
+    title: "Stav po endoprotéze kyčle",
+    summary: "Pooperační rehabilitace, režimová opatření a zátěžová progrese.",
+  },
 
   // Rameno
-  { bodyPart: "rameno", title: "Adhezivní kapsulitida (frozen shoulder)", summary: "Postupná ztuhlost a bolest kloubního pouzdra s omezením zejména zevní rotace." },
-  { bodyPart: "rameno", title: "Artróza akromioklavikulárního kloubu", summary: "Bolest na vrcholu ramene, zhoršená horizontální addukcí a zvedáním." },
-  { bodyPart: "rameno", title: "Artróza ramenního kloubu", summary: "Degenerace glenohumerálního kloubu s bolestí, ztuhlostí a krepitací." },
-  { bodyPart: "rameno", title: "Kalcifikující tendinitida", summary: "Ložiska kalcifikace ve šlachách manžety s akutní, velmi silnou bolestí." },
-  { bodyPart: "rameno", title: "Léze labra (SLAP, Bankart)", summary: "Poranění labra glenoidu s bolestí, lupáním a nestabilitou." },
-  { bodyPart: "rameno", title: "Nestabilita a luxace ramene", summary: "Opakované vykloubení nebo pocit nejistoty, nejčastěji předně-dolní směr.", page: "nestabilita-a-luxace-ramene" },
-  { bodyPart: "rameno", title: "Poranění AC kloubu (luxace)", summary: "Poranění vazů akromioklavikulárního skloubení po pádu na rameno, prominence klavikuly." },
-  { bodyPart: "rameno", title: "Ruptura rotátorové manžety", summary: "Parciální nebo kompletní přetržení šlach s oslabením a omezenou elevací.", page: "ruptura-rotatorove-manzety" },
-  { bodyPart: "rameno", title: "Skapulární dyskineze", summary: "Porucha pohybu a kontroly lopatky, často příčina přetížení ramene." },
-  { bodyPart: "rameno", title: "Subakromiální bolestivý syndrom (impingement)", summary: "Bolest při elevaci paže a zvedání nad hlavu z útlaku měkkých tkání pod akromionem.", page: "subakromialni-bolestivy-syndrom-impingement" },
-  { bodyPart: "rameno", title: "Tendinopatie dlouhé hlavy bicepsu", summary: "Bolest v přední části ramene, zhoršená předpažením a zvedáním." },
-  { bodyPart: "rameno", title: "Tendinopatie rotátorové manžety", summary: "Přetížení šlach, nejčastěji supraspinatu, s bolestí při abdukci a v noci." },
-  { bodyPart: "rameno", title: "Zlomenina klíční kosti", summary: "Častá úrazová zlomenina s bolestí, deformitou a omezením pohybu paže." },
-  { bodyPart: "rameno", title: "Zlomenina proximálního humeru", summary: "Typická u starších osob po pádu, otok a hematom v oblasti ramene." },
-  { bodyPart: "rameno", afterSurgery: true, title: "Stav po operaci rotátorové manžety", summary: "Ochrana sutury, pasivní až aktivní mobilizace a posilování.", page: "ruptura-rotatorove-manzety" },
-  { bodyPart: "rameno", afterSurgery: true, title: "Stav po endoprotéze ramene", summary: "Pooperační rehabilitace s postupnou mobilizací a režimovými omezeními." },
+  {
+    bodyPart: "rameno",
+    title: "Adhezivní kapsulitida (frozen shoulder)",
+    summary:
+      "Postupná ztuhlost a bolest kloubního pouzdra s omezením zejména zevní rotace.",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Artróza akromioklavikulárního kloubu",
+    summary:
+      "Bolest na vrcholu ramene, zhoršená horizontální addukcí a zvedáním.",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Artróza ramenního kloubu",
+    summary:
+      "Degenerace glenohumerálního kloubu s bolestí, ztuhlostí a krepitací.",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Kalcifikující tendinitida",
+    summary:
+      "Ložiska kalcifikace ve šlachách manžety s akutní, velmi silnou bolestí.",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Léze labra (SLAP, Bankart)",
+    summary: "Poranění labra glenoidu s bolestí, lupáním a nestabilitou.",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Nestabilita a luxace ramene",
+    summary:
+      "Opakované vykloubení nebo pocit nejistoty, nejčastěji předně-dolní směr.",
+    page: "nestabilita-a-luxace-ramene",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Poranění AC kloubu (luxace)",
+    summary:
+      "Poranění vazů akromioklavikulárního skloubení po pádu na rameno, prominence klavikuly.",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Ruptura rotátorové manžety",
+    summary:
+      "Parciální nebo kompletní přetržení šlach s oslabením a omezenou elevací.",
+    page: "ruptura-rotatorove-manzety",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Skapulární dyskineze",
+    summary:
+      "Porucha pohybu a kontroly lopatky, často příčina přetížení ramene.",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Subakromiální bolestivý syndrom (impingement)",
+    summary:
+      "Bolest při elevaci paže a zvedání nad hlavu z útlaku měkkých tkání pod akromionem.",
+    page: "subakromialni-bolestivy-syndrom-impingement",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Tendinopatie dlouhé hlavy bicepsu",
+    summary: "Bolest v přední části ramene, zhoršená předpažením a zvedáním.",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Tendinopatie rotátorové manžety",
+    summary:
+      "Přetížení šlach, nejčastěji supraspinatu, s bolestí při abdukci a v noci.",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Zlomenina klíční kosti",
+    summary:
+      "Častá úrazová zlomenina s bolestí, deformitou a omezením pohybu paže.",
+  },
+  {
+    bodyPart: "rameno",
+    title: "Zlomenina proximálního humeru",
+    summary:
+      "Typická u starších osob po pádu, otok a hematom v oblasti ramene.",
+  },
+  {
+    bodyPart: "rameno",
+    afterSurgery: true,
+    title: "Stav po operaci rotátorové manžety",
+    summary: "Ochrana sutury, pasivní až aktivní mobilizace a posilování.",
+    page: "ruptura-rotatorove-manzety",
+  },
+  {
+    bodyPart: "rameno",
+    afterSurgery: true,
+    title: "Stav po endoprotéze ramene",
+    summary:
+      "Pooperační rehabilitace s postupnou mobilizací a režimovými omezeními.",
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -144,7 +399,9 @@ export type Tip = {
 const hospitalTable = [
   "| Pracoviště | Volá před nástupem | Telefon |",
   "|---|---|---|",
-  ...HOSPITALS.map((h) => `| ${h.name} | ${h.callsDaysBefore} | ${h.phone ?? "[doplnit]"} |`),
+  ...HOSPITALS.map(
+    (h) => `| ${h.name} | ${h.callsDaysBefore} | ${h.phone ?? "[doplnit]"} |`,
+  ),
 ].join("\n");
 
 export const TIPS: Tip[] = [
@@ -254,16 +511,25 @@ export function getSituation(slug: string) {
 }
 
 export function getBodyPart(slug: string) {
-  return slug === UNKNOWN_PART.slug ? UNKNOWN_PART : BODY_PARTS.find((p) => p.slug === slug);
+  return slug === UNKNOWN_PART.slug
+    ? UNKNOWN_PART
+    : BODY_PARTS.find((p) => p.slug === slug);
 }
 
-export function getTips(situation: SituationSlug, bodyPart: BodyPartSlug | "vse") {
-  return TIPS.filter((t) => t.situation === situation && t.bodyPart === bodyPart);
+export function getTips(
+  situation: SituationSlug,
+  bodyPart: BodyPartSlug | "vse",
+) {
+  return TIPS.filter(
+    (t) => t.situation === situation && t.bodyPart === bodyPart,
+  );
 }
 
 /** Diagnózy pro danou situaci a část těla; stavy po operaci jen po operaci a nahoře. */
 export function getDiagnoses(situation: SituationSlug, bodyPart: BodyPartSlug) {
   return DIAGNOSES.filter(
-    (d) => d.bodyPart === bodyPart && (!d.afterSurgery || situation === "po-operaci"),
+    (d) =>
+      d.bodyPart === bodyPart &&
+      (!d.afterSurgery || situation === "po-operaci"),
   ).sort((a, b) => Number(!!b.afterSurgery) - Number(!!a.afterSurgery));
 }

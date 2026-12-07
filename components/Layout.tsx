@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import Assistant from "@/components/Assistant";
 import { BOOKING_URL, SITUATIONS } from "@/content/data";
 
 const navigation = [
@@ -80,6 +81,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <Link href="/ochrana-osobnich-udaju" className="underline underline-offset-4 hover:text-white">Ochrana osobních údajů</Link>
         </div>
       </footer>
+
+      <Assistant />
     </div>
   );
 }

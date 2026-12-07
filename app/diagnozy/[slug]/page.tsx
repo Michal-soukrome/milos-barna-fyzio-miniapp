@@ -32,7 +32,10 @@ export default async function DiagnosisPage({ params }: Props) {
   return (
     <PageContainer>
       <ReferencePageHero
-        crumbs={[{ label: getBodyPart(diagnosis.bodyPart)!.title }, { label: diagnosis.title }]}
+        crumbs={[
+          { label: getBodyPart(diagnosis.bodyPart)!.title, href: `/mam-diagnozu/${diagnosis.bodyPart}` },
+          { label: diagnosis.title },
+        ]}
         title={diagnosis.title}
         description={diagnosis.summary}
       />
