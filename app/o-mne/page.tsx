@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/Container";
-import ReferencePageHero from "@/components/ReferencePageHero";
+import PageHero from "@/components/PageHero";
 import { Timeline, type TimelineItem } from "@/components/Timeline";
+import { BOOKING_URL } from "@/content/data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata(
@@ -58,40 +60,32 @@ const timeline: TimelineItem[] = [
 export default function AboutMePage() {
   return (
     <Container>
-      <ReferencePageHero crumbs={[{ label: "O mně" }]} title="MUDr. Miloš Barna, Ph.D." description="Srozumitelně před zákrokem i po něm." />
-      <section className="mt-8 rounded-3xl border border-[#dfe9e8] bg-white p-6 sm:p-10">
-        <div className="max-w-3xl">
-          <p className="reference-eyebrow">Kdo jsem</p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-800 sm:text-4xl">Péče a informace pro pacienty</h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
-            Jsem lékař a pomáhám lidem zorientovat se v péči před zákrokem i
-            po něm. Záleží mi na tom, abyste věděli, co vás čeká a kam se
-            obrátit, když potřebujete další informace.
-          </p>
-        </div>
+      <PageHero crumbs={[{ label: "O mně" }]} title="MUDr. Miloš Barna, Ph.D." description="Ortoped – koleno, kyčel, rameno. Srozumitelně před zákrokem i po něm." />
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
+      <section className="grid gap-10 py-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div>
+          <h2 className="text-3xl font-semibold sm:text-4xl">Péče a informace pro pacienty</h2>
+          <p className="mt-4 max-w-2xl text-lg text-ink-soft">
+            Jsem lékař a pomáhám lidem zorientovat se v péči před zákrokem i po něm. Záleží mi na tom, abyste věděli, co vás
+            čeká a kam se obrátit, když potřebujete další informace.
+          </p>
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-cta mt-7">
+            Objednat se <ArrowUpRight aria-hidden="true" size={18} />
+          </a>
+        </div>
+        <div className="grid gap-4">
           {careSections.map((section) => (
-            <section
-              key={section.title}
-              className="rounded-2xl border border-slate-200 bg-slate-50 p-5"
-            >
-              <h2 className="font-extrabold text-xl text-slate-800">
-                {section.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                {section.text}
-              </p>
+            <section key={section.title} className="card border-l-[6px] border-l-brand p-6">
+              <h3 className="text-xl font-semibold">{section.title}</h3>
+              <p className="mt-2 text-ink-soft">{section.text}</p>
             </section>
           ))}
         </div>
+      </section>
 
-        <div className="mt-12 border-t border-slate-200 pt-10">
-          <h2 className="font-extrabold text-2xl text-slate-800 sm:text-3xl">
-            Vzdělání a praxe
-          </h2>
-          <Timeline items={timeline} />
-        </div>
+      <section className="border-t border-line pt-12">
+        <h2 className="text-3xl font-semibold">Vzdělání a praxe</h2>
+        <Timeline items={timeline} />
       </section>
     </Container>
   );

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/Container";
-import ReferencePageHero from "@/components/ReferencePageHero";
+import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata(
@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata(
 export default function PrivacyPage() {
   return (
     <Container>
-      <ReferencePageHero crumbs={[{ label: "Ochrana osobních údajů" }]} title="Ochrana osobních údajů" />
+      <PageHero crumbs={[{ label: "Ochrana osobních údajů" }]} title="Ochrana osobních údajů" />
       <Container as="article" size="reading" className="md py-10">
         <h2>Správce</h2>
         <p>Správcem je MUDr. Miloš Barna, Ph.D. Adresa: [Doplnit]. E-mail: [Doplnit].</p>

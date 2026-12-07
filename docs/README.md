@@ -32,6 +32,19 @@ Other pages: `/o-mne`, `/kontakt`, `/ochrana-osobnich-udaju`. The header has an
 
 Every page is statically generated, so content changes go live on the next deploy.
 
+## Design
+
+- **Colours and fonts** are tokens in `app/globals.css` (`@theme`): warm `paper`, `ink`, one
+  `brand` teal, and `cta` orange, used only for "Objednat se". Use the token classes
+  (`bg-paper`, `text-ink-soft`…), not hex values.
+- **Each situation has its own colour** (Mám diagnózu = blue, Čeká mě operace = amber,
+  Jsem po operaci = green), defined once in `lib/theme.ts` and carried through the hero, cards,
+  tips and skeleton.
+- **Fonts:** Atkinson Hyperlegible Next for text (made for low-vision readers) and Fraunces for
+  headings. Both are self-hosted by `next/font`, so visitors make no requests to Google.
+- **Building blocks:** `PageHero` (tinted header with the 1-2-3 step indicator), `Container`
+  (widths), `.card`, `.btn-primary` / `.btn-cta` / `.btn-secondary`, `.md` (rendered text).
+
 ## Assistant (chat bubble)
 
 The bubble in the bottom-right corner (`components/Assistant.tsx`) answers free-text questions

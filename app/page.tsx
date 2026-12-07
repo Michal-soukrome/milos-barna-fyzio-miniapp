@@ -1,10 +1,15 @@
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, ClipboardList, HeartPulse } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Container from "@/components/Container";
 import JsonLd from "@/components/JsonLd";
 import { BOOKING_URL, SITE_URL, SITUATIONS } from "@/content/data";
+import { SITUATION_TONE } from "@/lib/theme";
 
-const icons = { "mam-diagnozu": HeartPulse, "pred-operaci": ClipboardList, "po-operaci": BookOpen };
+const HOW = [
+  { title: "Vyberte situaci", text: "Máte diagnózu, čeká vás operace, nebo jste po ní?" },
+  { title: "Ukažte část těla", text: "Koleno, kyčel, rameno – nebo „nevím přesně“." },
+  { title: "Čtěte, co potřebujete", text: "Praktická doporučení a srozumitelné diagnózy." },
+];
 
 export default function HomePage() {
   return (
@@ -19,20 +24,34 @@ export default function HomePage() {
           sameAs: [BOOKING_URL],
         }}
       />
-      <section className="pb-12 pt-4 sm:pb-16 sm:pt-8">
-        <p className="reference-eyebrow">Informace pro pacienty</p>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Co právě řešíte?</h1>
-        <p className="mt-3 text-base leading-7 text-[#5d7380]">Vyberte situaci, která vám nejlépe odpovídá.</p>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {SITUATIONS.map(({ slug, title, question }) => {
-            const Icon = icons[slug];
+
+      <section className="pt-10 pb-12 sm:pt-16 sm:pb-16">
+        <p className="eyebrow text-brand">Ortopedie · informace pro pacienty</p>
+        <h1 className="mt-4 max-w-3xl text-[2.75rem] leading-[1.05] font-semibold sm:text-7xl">
+          Co právě <em className="font-medium text-brand">řešíte?</em>
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg text-ink-soft sm:text-xl">
+          Vyberte svou situaci. Ve třech krocích se dostanete k doporučením a diagnózám pro koleno, kyčel nebo rameno.
+        </p>
+
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {SITUATIONS.map(({ slug, title, question }, i) => {
+            const tone = SITUATION_TONE[slug];
+            const Icon = tone.icon;
             return (
-              <li key={slug}>
-                <Link href={`/${slug}`} className="reference-card card-link group flex h-full flex-col p-7">
-                  <span className="grid h-13 w-13 place-items-center rounded-2xl bg-[#e6f4f2] text-[#117c84]"><Icon aria-hidden="true" /></span>
-                  <h2 className="mt-5 text-xl font-bold">{title}</h2>
-                  <p className="mt-3 flex-1 text-sm leading-7 text-[#5d7380]">{question}</p>
-                  <span className="mt-6 text-sm font-bold text-[#117c84] group-hover:underline">Pokračovat →</span>
+              <li key={slug} className="rise" style={{ animationDelay: `${i * 80}ms` }}>
+                <Link href={`/${slug}`} className="card card-link group flex h-full flex-col overflow-hidden">
+                  <div className={`flex items-center justify-between px-6 pt-6 pb-10 ${tone.tint}`}>
+                    <span className={`grid size-14 place-items-center rounded-full bg-surface ${tone.text} shadow-sm`}>
+                      <Icon aria-hidden="true" size={28} />
+                    </span>
+                    <ArrowRight aria-hidden="true" className={`${tone.text} transition group-hover:translate-x-1`} />
+                  </div>
+                  <div className="-mt-5 flex flex-1 flex-col rounded-t-[1.25rem] bg-surface px-6 pt-5 pb-6">
+                    <h2 className="text-2xl font-semibold">{title}</h2>
+                    <p className="mt-2 flex-1 text-ink-soft">{question}</p>
+                    <span className={`mt-5 font-bold ${tone.text} group-hover:underline`}>Pokračovat</span>
+                  </div>
                 </Link>
               </li>
             );
@@ -40,17 +59,42 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="border-t border-[#dfe9e8] py-12">
-        <div className="max-w-3xl">
-          <p className="reference-eyebrow">O mně</p>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Zpátky k pohybu.<br /><span className="text-[#117c84]">S informacemi, kterým rozumíte.</span>
+      <section aria-labelledby="how" className="full-bleed border-y border-line bg-surface">
+        <Container className="py-10">
+          <h2 id="how" className="sr-only">Jak to funguje</h2>
+          <ol className="grid gap-6 sm:grid-cols-3">
+            {HOW.map((step, i) => (
+              <li key={step.title} className="flex gap-4">
+                <span className="font-display text-4xl leading-none font-semibold text-brand/30">{i + 1}</span>
+                <div>
+                  <p className="font-bold">{step.title}</p>
+                  <p className="text-ink-soft">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section className="grid items-center gap-10 py-16 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[2rem] bg-ink text-paper">
+          <span aria-hidden="true" className="font-display text-[9rem] leading-none font-semibold text-paper/90 italic">MB</span>
+          <span aria-hidden="true" className="absolute -top-20 -right-20 size-64 rounded-full border border-paper/15" />
+          <span aria-hidden="true" className="absolute -bottom-24 -left-10 size-72 rounded-full border border-paper/10" />
+        </div>
+        <div>
+          <p className="eyebrow text-brand">O mně</p>
+          <h2 className="mt-3 text-3xl leading-tight font-semibold sm:text-4xl">
+            Zpátky k pohybu – s informacemi, kterým rozumíte.
           </h2>
-          <p className="mt-5 max-w-xl leading-7 text-[#5d7380]">
-            Jsem ortoped MUDr. Miloš Barna, Ph.D. Věnuji se koleni, kyčli a rameni. Na webu najdete srozumitelné informace před zákrokem i po něm.
+          <p className="mt-4 max-w-xl text-lg text-ink-soft">
+            Jsem ortoped MUDr. Miloš Barna, Ph.D. Věnuji se koleni, kyčli a rameni. Chci, abyste věděli, co vás čeká, a měli
+            to po ruce i doma.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">Objednat se <ArrowUpRight aria-hidden="true" size={16} /></a>
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-cta">
+              Objednat se <ArrowUpRight aria-hidden="true" size={18} />
+            </a>
             <Link href="/o-mne" className="btn-secondary">Více o mně</Link>
           </div>
         </div>
