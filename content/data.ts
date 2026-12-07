@@ -397,6 +397,8 @@ export type Tip = {
   pdf?: string;
   /** Zvýrazněný rámeček (např. co dělat při obtížích). */
   important?: true;
+  /** Body k odškrtnutí – zobrazí se jako interaktivní checklist pod textem. */
+  checklist?: string[];
 };
 
 const hospitalTable = [
@@ -447,13 +449,16 @@ Pokud vám do té doby nikdo nezavolá, [doplnit: co má pacient udělat].`,
     situation: "pred-operaci",
     bodyPart: "vse",
     title: "Checklist před operací",
-    text: `- Mám potvrzený termín, čas a místo nástupu do nemocnice.
-- Mám předoperační vyšetření a dokumenty požadované pracovištěm.
-- Probral(a) jsem s lékařem užívané léky a alergie.
-- Znám pokyny k přípravě v den výkonu.
-- Vím, zda budu potřebovat berle nebo ortézu, a kde je získám.
-- Vím, komu oznámit změnu zdravotního stavu před operací.
-- Mám zajištěnou pomoc či doprovod po propuštění.`,
+    text: `Odškrtejte, co už máte zařízené. Váš postup si prohlížeč zapamatuje, takže se k seznamu můžete vrátit i za pár dní.`,
+    checklist: [
+      "Mám potvrzený termín, čas a místo nástupu do nemocnice.",
+      "Mám předoperační vyšetření a dokumenty požadované pracovištěm.",
+      "Probral(a) jsem s lékařem užívané léky a alergie.",
+      "Znám pokyny k přípravě v den výkonu.",
+      "Vím, zda budu potřebovat berle nebo ortézu, a kde je získám.",
+      "Vím, komu oznámit změnu zdravotního stavu před operací.",
+      "Mám zajištěnou pomoc či doprovod po propuštění.",
+    ],
   },
   {
     situation: "pred-operaci",

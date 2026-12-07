@@ -25,6 +25,8 @@ const expectations: [question: string, firstLink: string][] = [
   ["jsem po operaci kolena a mám otok", "/po-operaci#mam-obtize"],
   ["ledování", "/po-operaci#ledovani"],
   ["koleno", "/mam-diagnozu/koleno"],
+  ["co si připravit před operací", "/pred-operaci#checklist-pred-operaci"],
+  ["checklist", "/pred-operaci#checklist-pred-operaci"],
 ];
 
 for (const [question, firstLink] of expectations) {

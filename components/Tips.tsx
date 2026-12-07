@@ -1,4 +1,5 @@
 import { AlertTriangle, Download, Phone } from "lucide-react";
+import Checklist from "@/components/Checklist";
 import type { Tip } from "@/content/data";
 import { slugify } from "@/lib/assistant";
 import { publicFileExists, renderMarkdown } from "@/lib/markdown";
@@ -26,9 +27,15 @@ export default function Tips({ tips, tone = BRAND_TONE }: { tips: Tip[]; tone?: 
             </div>
           </li>
         ) : (
-          <li key={tip.title} id={slugify(tip.title)} className={`card scroll-mt-28 border-l-[6px] p-6 sm:p-8 ${tone.edge}`}>
+          <li
+            key={tip.title}
+            id={slugify(tip.title)}
+            data-print-area={tip.checklist ? "" : undefined}
+            className={`card scroll-mt-28 border-l-[6px] p-6 sm:p-8 ${tone.edge}`}
+          >
             <h3 className="text-2xl font-semibold">{tip.title}</h3>
             <div className="md mt-3 overflow-x-auto" dangerouslySetInnerHTML={{ __html: renderMarkdown(tip.text) }} />
+            {tip.checklist && <Checklist id={slugify(tip.title)} items={tip.checklist} tone={{ bg: tone.bg, text: tone.text }} />}
             {tip.pdf && publicFileExists(tip.pdf) && (
               <a href={tip.pdf} download className="btn-primary mt-6">
                 <Download aria-hidden="true" size={18} /> Stáhnout PDF

@@ -29,6 +29,11 @@ export default function PrivacyPage() {
           Asistent v pravém dolním rohu vyhledává odpověď přímo ve vašem prohlížeči. Text dotazu se
           nikam neodesílá ani neukládá.
         </p>
+        <p>
+          Checklist před operací si odškrtnuté body pamatuje jen ve vašem prohlížeči (úložiště localStorage),
+          abyste se k němu mohli vrátit. Nic se neodesílá; záznam smažete tlačítkem „Začít znovu“ nebo vymazáním
+          dat prohlížeče.
+        </p>
 
         <h2>Odeslání odkazu e-mailem</h2>
         <p>

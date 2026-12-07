@@ -250,4 +250,18 @@ button {
   .print-hidden {
     display: none !important;
   }
+
+  /* "Vytisknout seznam": print just the checklist card. */
+  body[data-print-area] main * {
+    visibility: hidden;
+  }
+  body[data-print-area] [data-print-area],
+  body[data-print-area] [data-print-area] * {
+    visibility: visible;
+  }
+  body[data-print-area] [data-print-area] {
+    position: absolute;
+    inset: 0 0 auto 0;
+    border: none;
+  }
 }

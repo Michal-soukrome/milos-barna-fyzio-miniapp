@@ -128,7 +128,7 @@ const INDEX: Entry[] = [
     subtitle: situationTitle(t.situation) + (t.bodyPart === "vse" ? "" : ` · ${partTitle(t.bodyPart)}`),
     href: `${t.bodyPart === "vse" ? `/${t.situation}` : `/${t.situation}/${t.bodyPart}`}#${slugify(t.title)}`,
     titleStems: tokenize(t.title),
-    textStems: tokenize(t.text.replace(/[#*|[\]()_-]/g, " ")),
+    textStems: tokenize(`${t.text} ${t.checklist?.join(" ") ?? ""}`.replace(/[#*|[\]()_-]/g, " ")),
     bodyPart: t.bodyPart === "vse" ? undefined : t.bodyPart,
     situation: t.situation,
   })),
