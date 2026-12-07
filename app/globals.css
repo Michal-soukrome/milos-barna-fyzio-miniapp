@@ -66,6 +66,32 @@ button {
   text-transform: uppercase;
 }
 
+.body-map-link {
+  cursor: pointer;
+}
+
+.body-map-link:hover text,
+.body-map-link:focus-visible text {
+  fill: #096269;
+  text-decoration: underline;
+}
+
+.body-map-link:hover .body-map-joint,
+.body-map-link:focus-visible .body-map-joint {
+  fill: #b9e2dd;
+  stroke: #096269;
+}
+
+.body-map-link:focus-visible {
+  outline: 2px solid #096269;
+  outline-offset: 2px;
+}
+
+.body-map-hit-area {
+  fill: transparent;
+  pointer-events: all;
+}
+
 .reference-card {
   border: 1px solid #dfe9e8;
   border-radius: 20px;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BodyPartIllustration from "@/components/BodyPartIllustration";
 import PageContainer from "@/components/PageContainer";
 import ReferencePageHero from "@/components/ReferencePageHero";
 import Tips from "@/components/Tips";
@@ -31,15 +32,18 @@ export default async function SituationPage({ params }: Props) {
 
       <section className="py-10">
         <h2 className="text-2xl font-extrabold tracking-tight">Které části těla se to týká?</h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {[...BODY_PARTS, UNKNOWN_PART].map((part) => (
-            <li key={part.slug}>
-              <Link href={`/${situation.slug}/${part.slug}`} className="reference-card card-link flex min-h-20 items-center justify-between p-5 text-lg font-bold">
-                {part.title} <span aria-hidden="true" className="text-[#117c84]">→</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {[...BODY_PARTS, UNKNOWN_PART].map((part) => (
+              <li key={part.slug}>
+                <Link href={`/${situation.slug}/${part.slug}`} className="reference-card card-link flex min-h-20 items-center justify-between p-5 text-lg font-bold">
+                  {part.title} <span aria-hidden="true" className="text-[#117c84]">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <BodyPartIllustration situationSlug={situation.slug} />
+        </div>
       </section>
 
       {tips.length > 0 && (
