@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import PageContainer from "@/components/PageContainer";
-import ReferencePageHero from "@/components/ReferencePageHero";
+import Container from "@/components/Container";
+import PageHero from "@/components/PageHero";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Ochrana osobních údajů | MUDr. Miloš Barna" };
+export const metadata: Metadata = pageMetadata(
+  "Ochrana osobních údajů | MUDr. Miloš Barna",
+  "Jak web zpracovává osobní údaje: hosting, odeslání odkazu e-mailem a asistent, který dotazy nikam neposílá.",
+);
 
 export default function PrivacyPage() {
   return (
-    <PageContainer>
-      <ReferencePageHero crumbs={[{ label: "Ochrana osobních údajů" }]} title="Ochrana osobních údajů" />
-      <article className="md mx-auto max-w-3xl py-10">
+    <Container>
+      <PageHero crumbs={[{ label: "Ochrana osobních údajů" }]} title="Ochrana osobních údajů" />
+      <Container as="article" size="reading" className="md py-10">
         <h2>Správce</h2>
         <p>Správcem je MUDr. Miloš Barna, Ph.D. Adresa: [Doplnit]. E-mail: [Doplnit].</p>
 
@@ -24,6 +28,11 @@ export default function PrivacyPage() {
         <p>
           Asistent v pravém dolním rohu vyhledává odpověď přímo ve vašem prohlížeči. Text dotazu se
           nikam neodesílá ani neukládá.
+        </p>
+        <p>
+          Checklist před operací si odškrtnuté body pamatuje jen ve vašem prohlížeči (úložiště localStorage),
+          abyste se k němu mohli vrátit. Nic se neodesílá; záznam smažete tlačítkem „Začít znovu“ nebo vymazáním
+          dat prohlížeče.
         </p>
 
         <h2>Odeslání odkazu e-mailem</h2>
@@ -54,7 +63,7 @@ export default function PrivacyPage() {
           </a>
           .
         </p>
-      </article>
-    </PageContainer>
+      </Container>
+    </Container>
   );
 }

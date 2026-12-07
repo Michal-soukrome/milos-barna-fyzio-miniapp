@@ -8,6 +8,9 @@
  *   jen když soubor existuje.
  */
 
+/** Public address of the site – used for the sitemap, social previews and search engines. */
+export const SITE_URL = "https://mudrbarna.cz";
+
 export const BOOKING_URL =
   "https://www.navstevalekare.cz/lekari/ortoped-ortopedie-s51015/praha-kraj-k313/praha-4-o580/krc-m11161/mudr-milos-barna-d40379.html";
 
@@ -394,6 +397,8 @@ export type Tip = {
   pdf?: string;
   /** Zvýrazněný rámeček (např. co dělat při obtížích). */
   important?: true;
+  /** Body k odškrtnutí – zobrazí se jako interaktivní checklist pod textem. */
+  checklist?: string[];
 };
 
 const hospitalTable = [
@@ -444,13 +449,16 @@ Pokud vám do té doby nikdo nezavolá, [doplnit: co má pacient udělat].`,
     situation: "pred-operaci",
     bodyPart: "vse",
     title: "Checklist před operací",
-    text: `- Mám potvrzený termín, čas a místo nástupu do nemocnice.
-- Mám předoperační vyšetření a dokumenty požadované pracovištěm.
-- Probral(a) jsem s lékařem užívané léky a alergie.
-- Znám pokyny k přípravě v den výkonu.
-- Vím, zda budu potřebovat berle nebo ortézu, a kde je získám.
-- Vím, komu oznámit změnu zdravotního stavu před operací.
-- Mám zajištěnou pomoc či doprovod po propuštění.`,
+    text: `Odškrtejte, co už máte zařízené. Váš postup si prohlížeč zapamatuje, takže se k seznamu můžete vrátit i za pár dní.`,
+    checklist: [
+      "Mám potvrzený termín, čas a místo nástupu do nemocnice.",
+      "Mám předoperační vyšetření a dokumenty požadované pracovištěm.",
+      "Probral(a) jsem s lékařem užívané léky a alergie.",
+      "Znám pokyny k přípravě v den výkonu.",
+      "Vím, zda budu potřebovat berle nebo ortézu, a kde je získám.",
+      "Vím, komu oznámit změnu zdravotního stavu před operací.",
+      "Mám zajištěnou pomoc či doprovod po propuštění.",
+    ],
   },
   {
     situation: "pred-operaci",

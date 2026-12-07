@@ -1,32 +1,72 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens – "a calm map".
+ * Warm paper, deep ink, one brand teal, one orange call to action,
+ * and a colour per patient situation (blue / amber / green) used across the flow.
+ */
+@theme {
+  --font-sans: var(--font-atkinson), "Segoe UI", Arial, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+
+  --color-paper: #f6f3ec;
+  --color-surface: #ffffff;
+  --color-ink: #16242e;
+  --color-ink-soft: #46555f;
+  --color-line: #e2dccf;
+
+  --color-brand: #0e6b66;
+  --color-brand-strong: #0a4f4b;
+  --color-brand-tint: #e0efec;
+
+  --color-cta: #c2410c;
+  --color-cta-strong: #9a3412;
+
+  --color-dx: #2b4fa3;
+  --color-dx-tint: #e6ebf7;
+  --color-pre: #8f5407;
+  --color-pre-tint: #f8ead1;
+  --color-post: #26683f;
+  --color-post-tint: #dfefe4;
+  --color-alert: #b42318;
+  --color-alert-tint: #fdecea;
+}
+
 :root {
-  --font-sans: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
   --safe-area-inset-top: env(safe-area-inset-top, 0px);
   --safe-area-inset-right: env(safe-area-inset-right, 0px);
   --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
   --safe-area-inset-left: env(safe-area-inset-left, 0px);
 }
 
-html,
+/* Slightly larger base size: many readers are older or reading on a phone. */
+html {
+  font-size: 106.25%;
+  background: var(--color-paper);
+}
+
 body {
-  background: #f6f9f8;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
 }
 
 main {
   overflow-x: clip;
 }
 
-body {
-  color: #172d3d;
-  font-family: var(--font-sans);
-}
-
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 button {
@@ -34,121 +74,24 @@ button {
 }
 
 :focus-visible {
-  @apply outline-2 outline-blue-600;
+  outline: 3px solid var(--color-brand);
   outline-offset: 2px;
 }
 
-.reference-hero {
-  position: relative;
-  overflow: hidden;
+::selection {
+  background: var(--color-brand-tint);
+}
+
+/* ------------------------------------------------------------------ layout */
+
+/* Stretch a section edge to edge from inside a page container
+   (put a <Container> inside it to re-align the content). */
+.full-bleed {
   margin-inline: calc(50% - 50vw);
-  background: linear-gradient(145deg, #17394e, #0e2d42);
-  color: white;
-}
-
-.reference-hero::after {
-  content: "";
-  position: absolute;
-  right: -160px;
-  top: -230px;
-  width: 550px;
-  height: 550px;
-  border: 1px solid #ffffff1e;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.reference-eyebrow {
-  color: #117c84;
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.body-map-link {
-  cursor: pointer;
-}
-
-.body-map-link:hover text,
-.body-map-link:focus-visible text {
-  fill: #096269;
-  text-decoration: underline;
-}
-
-.body-map-link:hover .body-map-joint,
-.body-map-link:focus-visible .body-map-joint {
-  fill: #b9e2dd;
-  stroke: #096269;
-}
-
-.body-map-link:focus-visible {
-  outline: 2px solid #096269;
-  outline-offset: 2px;
-}
-
-.body-map-hit-area {
-  fill: transparent;
-  pointer-events: all;
-}
-
-.reference-card {
-  border: 1px solid #dfe9e8;
-  border-radius: 20px;
-  background: white;
-}
-
-.card-link {
-  @apply transition hover:border-[#99d6d2] hover:shadow-lg;
-}
-
-.btn-primary {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#117c84] px-5 text-sm font-bold text-white hover:bg-[#096269];
-}
-
-.btn-secondary {
-  @apply inline-flex min-h-12 items-center justify-center rounded-xl border border-[#ccdadd] bg-white px-5 text-sm font-bold hover:bg-[#e9f4f2];
-}
-
-/* Rendered Markdown (diagnosis texts and tips) */
-.md {
-  @apply text-[15px] leading-7 text-[#31525d];
-}
-.md > * + * {
-  @apply mt-4;
-}
-.md h2 {
-  @apply mt-10 text-2xl font-extrabold tracking-tight text-[#172d3d];
-}
-.md h3 {
-  @apply mt-7 text-lg font-bold text-[#172d3d];
-}
-.md ul {
-  @apply list-disc space-y-1 pl-6;
-}
-.md ol {
-  @apply list-decimal space-y-1 pl-6;
-}
-.md a {
-  @apply font-semibold text-[#096269] underline;
-}
-.md strong {
-  @apply text-[#172d3d];
-}
-.md table {
-  @apply w-full text-left text-sm;
-}
-.md th,
-.md td {
-  @apply border-b border-[#dfe9e8] py-2 pr-4 align-top;
-}
-.md hr {
-  @apply my-8 border-[#dfe9e8];
 }
 
 .safe-area-inline {
-  padding-inline: max(1.25rem, var(--safe-area-inset-left))
-    max(1.25rem, var(--safe-area-inset-right));
+  padding-inline: max(1.25rem, var(--safe-area-inset-left)) max(1.25rem, var(--safe-area-inset-right));
 }
 
 .safe-area-top {
@@ -156,17 +99,142 @@ button {
 }
 
 .mobile-navigation-panel {
-  max-height: calc(
-    100dvh - 4rem - var(--safe-area-inset-top) - var(--safe-area-inset-bottom)
-  );
+  max-height: calc(100dvh - 4rem - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
   padding-bottom: calc(0.75rem + var(--safe-area-inset-bottom));
 }
 
 @media (min-width: 640px) {
   .safe-area-inline {
-    padding-inline: max(2rem, var(--safe-area-inset-left))
-      max(2rem, var(--safe-area-inset-right));
+    padding-inline: max(2rem, var(--safe-area-inset-left)) max(2rem, var(--safe-area-inset-right));
   }
+}
+
+@layer components {
+/* ---------------------------------------------------------------- elements */
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.card {
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+}
+
+.card-link {
+  @apply transition duration-200 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_12px_30px_-12px_rgb(22_36_46/0.25)];
+}
+
+.btn-primary,
+.btn-cta,
+.btn-secondary {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold transition;
+}
+
+.btn-primary {
+  @apply bg-brand text-white hover:bg-brand-strong;
+}
+
+/* The single orange element on the site: booking. */
+.btn-cta {
+  @apply bg-cta text-white shadow-[0_6px_16px_-6px_rgb(194_65_12/0.6)] hover:bg-cta-strong;
+}
+
+.btn-secondary {
+  @apply border border-line bg-surface text-ink hover:border-ink/30;
+}
+
+/* -------------------------------------------------------- rendered markdown */
+
+.md {
+  @apply text-[1.0625rem] leading-[1.75] text-ink-soft;
+}
+.md > * + * {
+  @apply mt-4;
+}
+.md h2 {
+  @apply mt-12 scroll-mt-28 text-[1.75rem] leading-tight font-semibold text-ink;
+}
+.md h3 {
+  @apply mt-8 scroll-mt-28 text-xl font-semibold text-ink;
+}
+.md ul {
+  @apply space-y-1.5 pl-6;
+  list-style: disc;
+}
+.md ul li::marker {
+  color: var(--color-brand);
+}
+.md ol {
+  @apply list-decimal space-y-1.5 pl-6;
+}
+.md a {
+  @apply font-bold text-brand underline decoration-2 underline-offset-2;
+}
+.md strong {
+  @apply text-ink;
+}
+.md table {
+  @apply w-full text-left text-[0.95rem];
+}
+.md th {
+  @apply border-b-2 border-line py-2 pr-4 align-bottom text-ink;
+}
+.md td {
+  @apply border-b border-line py-2.5 pr-4 align-top;
+}
+.md hr {
+  @apply my-10 border-line;
+}
+}
+
+/* ------------------------------------------------------- body map (skeleton) */
+
+.body-map-link {
+  cursor: pointer;
+}
+
+.body-map-label {
+  fill: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.body-map-link:hover text,
+.body-map-link:focus-visible text {
+  text-decoration: underline;
+}
+
+.body-map-joint circle {
+  transition: r 0.15s;
+}
+
+.body-map-link:hover .body-map-joint,
+.body-map-link:focus-visible .body-map-joint {
+  stroke-width: 5;
+}
+
+.body-map-hit-area {
+  fill: transparent;
+  pointer-events: all;
+}
+
+/* ------------------------------------------------------------------- misc */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -178,7 +246,22 @@ button {
 
 @media print {
   body > div > header,
-  body > div > footer {
+  body > div > footer,
+  .print-hidden {
     display: none !important;
+  }
+
+  /* "Vytisknout seznam": print just the checklist card. */
+  body[data-print-area] main * {
+    visibility: hidden;
+  }
+  body[data-print-area] [data-print-area],
+  body[data-print-area] [data-print-area] * {
+    visibility: visible;
+  }
+  body[data-print-area] [data-print-area] {
+    position: absolute;
+    inset: 0 0 auto 0;
+    border: none;
   }
 }

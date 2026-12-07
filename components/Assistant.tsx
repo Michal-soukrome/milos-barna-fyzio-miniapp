@@ -29,7 +29,7 @@ function highlightTarget(href: string) {
     if (!el) return;
     el.scrollIntoView({ behavior: "smooth", block: "start" });
     el.style.transition = "box-shadow 0.4s";
-    el.style.boxShadow = "0 0 0 3px #117c84";
+    el.style.boxShadow = "0 0 0 3px #0e6b66";
     window.setTimeout(() => (el.style.boxShadow = ""), 2200);
   }, 50);
 }
@@ -61,54 +61,54 @@ export default function Assistant() {
   }
 
   return (
-    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50 flex flex-col items-end gap-3 print:hidden">
+    <div className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3 print:hidden">
       {open && (
         <section
           aria-label="Asistent"
           onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-          className="flex h-[min(34rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-[#dfe9e8] bg-white shadow-2xl"
+          className="flex h-[min(36rem,calc(100dvh-7rem))] w-[min(25rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[1.5rem] border border-line bg-paper shadow-[0_24px_60px_-20px_rgb(22_36_46/0.45)]"
         >
-          <header className="flex items-center justify-between bg-[#123247] px-5 py-3 text-white">
+          <header className="flex items-center justify-between bg-ink px-5 py-4 text-paper">
             <div>
-              <p className="font-bold">Asistent</p>
-              <p className="text-xs text-teal-100">Najde informace na tomto webu</p>
+              <p className="font-display text-lg font-semibold">Máte dotaz?</p>
+              <p className="text-sm text-paper/70">Najdu odpověď na tomto webu</p>
             </div>
-            <button type="button" aria-label="Zavřít asistenta" onClick={() => setOpen(false)} className="rounded-lg p-2 hover:bg-white/10">
-              <X aria-hidden="true" size={18} />
+            <button type="button" aria-label="Zavřít asistenta" onClick={() => setOpen(false)} className="rounded-full p-2 hover:bg-paper/10">
+              <X aria-hidden="true" size={20} />
             </button>
           </header>
 
-          <div aria-live="polite" className="flex-1 space-y-3 overflow-y-auto bg-[#f6f9f8] p-4 text-sm">
+          <div aria-live="polite" className="flex-1 space-y-3 overflow-y-auto p-4">
             {messages.map((m, i) =>
               m.from === "user" ? (
-                <p key={i} className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-[#117c84] px-4 py-2 text-white">{m.text}</p>
+                <p key={i} className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2 text-white">{m.text}</p>
               ) : (
-                <div key={i} className="max-w-[92%] space-y-2">
-                  <p className="w-fit rounded-2xl rounded-bl-md bg-white px-4 py-2 leading-6 shadow-sm">{m.answer.text}</p>
+                <div key={i} className="max-w-[94%] space-y-2">
+                  <p className="w-fit rounded-2xl rounded-bl-md bg-surface px-4 py-2.5 shadow-sm ring-1 ring-line">{m.answer.text}</p>
                   {m.answer.kind === "results" ? (
                     <ul className="space-y-1.5">
                       {m.answer.links.map((l) => (
                         <li key={l.href}>
-                          <Link href={l.href} onClick={() => { setOpen(false); highlightTarget(l.href); }} className="block rounded-xl border border-[#dfe9e8] bg-white px-3 py-2 hover:border-[#99d6d2]">
-                            <span className="block font-semibold text-[#096269]">{l.title}</span>
-                            <span className="block text-xs text-[#5d7380]">{l.subtitle}</span>
+                          <Link href={l.href} onClick={() => { setOpen(false); highlightTarget(l.href); }} className="block rounded-xl border border-line bg-surface px-3.5 py-2.5 hover:border-brand">
+                            <span className="block font-bold text-brand">{l.title}</span>
+                            <span className="block text-sm text-ink-soft">{l.subtitle}</span>
                           </Link>
                         </li>
                       ))}
                     </ul>
                   ) : i === 0 ? (
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {SUGGESTIONS.map((s) => (
-                        <button key={s} type="button" onClick={() => ask(s)} className="rounded-full border border-[#99d6d2] bg-white px-3 py-1.5 text-xs font-semibold text-[#096269] hover:bg-[#e6f4f2]">
+                        <button key={s} type="button" onClick={() => ask(s)} className="rounded-full border border-brand/40 bg-surface px-3.5 py-1.5 text-sm font-bold text-brand hover:bg-brand-tint">
                           {s}
                         </button>
                       ))}
                     </div>
                   ) : (
                     <div className="flex flex-wrap gap-2">
-                      <Link href="/kontakt" onClick={() => setOpen(false)} className="rounded-xl border border-[#ccdadd] bg-white px-3 py-2 text-xs font-bold hover:bg-[#e9f4f2]">Kontakt</Link>
-                      <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-[#117c84] px-3 py-2 text-xs font-bold text-white hover:bg-[#096269]">
-                        Objednat se <ArrowUpRight aria-hidden="true" size={14} />
+                      <Link href="/kontakt" onClick={() => setOpen(false)} className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-bold hover:border-ink/30">Kontakt</Link>
+                      <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-cta px-4 py-2 text-sm font-bold text-white hover:bg-cta-strong">
+                        Objednat se <ArrowUpRight aria-hidden="true" size={15} />
                       </a>
                     </div>
                   )}
@@ -118,10 +118,10 @@ export default function Assistant() {
             <div ref={endRef} />
           </div>
 
-          <p className="border-t border-rose-200 bg-rose-50 px-4 py-2 text-xs text-rose-950">
+          <p className="border-t border-alert/20 bg-alert-tint px-4 py-2 text-sm text-alert">
             Akutní stav? Volejte <a href="tel:155" className="font-bold underline">155</a> nebo <a href="tel:112" className="font-bold underline">112</a>.
           </p>
-          <form onSubmit={(e) => { e.preventDefault(); ask(input); }} className="flex gap-2 border-t border-[#dfe9e8] p-3">
+          <form onSubmit={(e) => { e.preventDefault(); ask(input); }} className="flex gap-2 border-t border-line bg-surface p-3">
             <label htmlFor="assistant-input" className="sr-only">Váš dotaz</label>
             <input
               ref={inputRef}
@@ -131,10 +131,10 @@ export default function Assistant() {
               maxLength={200}
               autoComplete="off"
               placeholder="Např. vykloubené rameno"
-              className="min-w-0 flex-1 rounded-xl border border-[#ccdadd] px-3 py-2 text-sm"
+              className="min-w-0 flex-1 rounded-full border border-line bg-paper px-4 py-2.5"
             />
-            <button type="submit" aria-label="Odeslat" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#117c84] text-white hover:bg-[#096269]">
-              <Send aria-hidden="true" size={16} />
+            <button type="submit" aria-label="Odeslat" className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-white hover:bg-brand-strong">
+              <Send aria-hidden="true" size={18} />
             </button>
           </form>
         </section>
@@ -145,9 +145,10 @@ export default function Assistant() {
         aria-label={open ? "Zavřít asistenta" : "Otevřít asistenta"}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="grid h-14 w-14 place-items-center rounded-full bg-[#117c84] text-white shadow-xl transition hover:scale-105 hover:bg-[#096269]"
+        className="flex h-14 items-center gap-2 rounded-full bg-brand pr-5 pl-4 font-bold text-white shadow-[0_12px_28px_-10px_rgb(14_107_102/0.7)] transition hover:bg-brand-strong max-sm:size-14 max-sm:justify-center max-sm:p-0"
       >
         {open ? <X aria-hidden="true" /> : <MessageCircle aria-hidden="true" />}
+        <span className="max-sm:sr-only">{open ? "Zavřít" : "Máte dotaz?"}</span>
       </button>
     </div>
   );

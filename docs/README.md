@@ -24,11 +24,26 @@ Other pages: `/o-mne`, `/kontakt`, `/ochrana-osobnich-udaju`. The header has an
 | Hospitals and when they call | `HOSPITALS` in `content/data.ts` |
 | Downloadable PDFs | `public/dokumenty/` – the button appears once the file exists |
 | Booking link | `BOOKING_URL` in `content/data.ts` |
+| Site address (sitemap, previews) | `SITE_URL` in `content/data.ts` |
+| Link preview image, tab icon | `app/opengraph-image.tsx`, `app/icon.tsx`, `app/apple-icon.tsx` |
 | Contact details | `app/kontakt/page.tsx` |
 | Bio and career timeline | `app/o-mne/page.tsx` |
 | Privacy notice | `app/ochrana-osobnich-udaju/page.tsx` |
 
 Every page is statically generated, so content changes go live on the next deploy.
+
+## Design
+
+- **Colours and fonts** are tokens in `app/globals.css` (`@theme`): warm `paper`, `ink`, one
+  `brand` teal, and `cta` orange, used only for "Objednat se". Use the token classes
+  (`bg-paper`, `text-ink-soft`…), not hex values.
+- **Each situation has its own colour** (Mám diagnózu = blue, Čeká mě operace = amber,
+  Jsem po operaci = green), defined once in `lib/theme.ts` and carried through the hero, cards,
+  tips and skeleton.
+- **Fonts:** Atkinson Hyperlegible Next for text (made for low-vision readers) and Fraunces for
+  headings. Both are self-hosted by `next/font`, so visitors make no requests to Google.
+- **Building blocks:** `PageHero` (tinted header with the 1-2-3 step indicator), `Container`
+  (widths), `.card`, `.btn-primary` / `.btn-cta` / `.btn-secondary`, `.md` (rendered text).
 
 ## Assistant (chat bubble)
 
@@ -43,6 +58,8 @@ Kontakt and Objednat se. It also always shows 155/112.
 - **Tuning:** if real questions miss, add lay words to `SYNONYMS` (e.g. "vyklou" → "luxace") or
   body-part words to `BODY_PART_TRIGGERS` in `lib/assistant.ts`. All words are lowercase
   without diacritics and match as word beginnings.
+- **Tests:** `tests/assistant.test.ts` checks real questions against expected answers. When you
+  tune the vocabulary because a question missed, add that question there too and run `npm test`.
 - **Upgrade path:** to add smarter matching later (e.g. Cloudflare embeddings), replace
   `answer()`. The UI depends only on its return type.
 
@@ -61,7 +78,19 @@ the office.
   5 requests per minute per IP is a sensible limit.
 - To remove sharing from a page, delete its `<ShareButton … />` line.
 
+## Search engines and link previews
+
+- `sitemap.xml` and `robots.txt` are generated from the content (`app/sitemap.ts`, `app/robots.ts`).
+- Every page sets its title, description and preview through `pageMetadata()` in `lib/seo.ts`.
+  Use it for new pages: Next replaces rather than merges a parent's `openGraph`, so a page that
+  builds its own loses the preview image.
+- Structured data (schema.org): `Physician` on the home page, `MedicalCondition` on diagnosis
+  pages (`components/JsonLd.tsx`).
+
 ## Before launch
+
+- [ ] Confirm the domain in `SITE_URL` (currently `https://mudrbarna.cz`) and submit
+      `/sitemap.xml` in Google Search Console
 
 Placeholders show on the site as `[doplnit]` until they are filled in:
 
@@ -79,6 +108,7 @@ Placeholders show on the site as `[doplnit]` until they are filled in:
 npm install
 npm run dev
 npm run build
+npm test
 ```
 
 ## History

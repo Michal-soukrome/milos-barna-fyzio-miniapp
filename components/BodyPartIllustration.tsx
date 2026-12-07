@@ -2,14 +2,18 @@ import Link from "next/link";
 
 export default function BodyPartIllustration({
   situationSlug,
+  accent = "#0e6b66",
 }: {
   situationSlug: string;
+  /** Joint colour – the situation's tone. */
+  accent?: string;
 }) {
   return (
-    <figure className="mx-auto w-full max-w-xs rounded-3xl bg-[#e6f4f2] p-4 lg:max-w-none">
+    // Desktop only: on phones the list above is quicker and the drawing just adds scrolling.
+    <figure className="hidden md:block">
       <svg
         aria-labelledby="body-map-title body-map-description"
-        className="block h-auto w-full"
+        className="mx-auto block h-112 w-full lg:h-128"
         role="group"
         viewBox="0 0 360 530"
       >
@@ -21,7 +25,7 @@ export default function BodyPartIllustration({
 
         <g
           fill="none"
-          stroke="#829f9f"
+          stroke="#b3aa98"
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="4"
@@ -41,7 +45,7 @@ export default function BodyPartIllustration({
           <path d="M140 114c-14-2-26 2-37 10m74 0c-11-8-23-12-37-10" />
         </g>
 
-        <g fill="#829f9f">
+        <g fill="#b3aa98">
           {[118, 130, 142, 154, 166, 178, 190, 202, 214, 226, 238].map((y) => (
             <circle key={y} cx="140" cy={y} r="2.5" />
           ))}
@@ -56,25 +60,25 @@ export default function BodyPartIllustration({
           <circle className="body-map-hit-area" cx="177" cy="124" r="22" />
           <g
             className="body-map-joint"
-            fill="#d8eeea"
-            stroke="#117c84"
+            fill="#ffffff"
+            stroke={accent}
             strokeWidth="3"
           >
             <circle cx="103" cy="124" r="9" />
             <circle cx="177" cy="124" r="9" />
           </g>
-          <g fill="#117c84">
+          <g fill={accent}>
             <circle cx="103" cy="124" r="3" />
             <circle cx="177" cy="124" r="3" />
           </g>
           <path
             d="M188 124h25"
             fill="none"
-            stroke="#117c84"
+            stroke={accent}
             strokeLinecap="round"
             strokeWidth="2"
           />
-          <text x="220" y="129">
+          <text className="body-map-label" x="220" y="129">
             Rameno
           </text>
         </Link>
@@ -87,25 +91,25 @@ export default function BodyPartIllustration({
           <circle className="body-map-hit-area" cx="156" cy="251" r="22" />
           <g
             className="body-map-joint"
-            fill="#d8eeea"
-            stroke="#117c84"
+            fill="#ffffff"
+            stroke={accent}
             strokeWidth="3"
           >
             <circle cx="124" cy="251" r="9" />
             <circle cx="156" cy="251" r="9" />
           </g>
-          <g fill="#117c84">
+          <g fill={accent}>
             <circle cx="124" cy="251" r="3" />
             <circle cx="156" cy="251" r="3" />
           </g>
           <path
             d="M166 251h47"
             fill="none"
-            stroke="#117c84"
+            stroke={accent}
             strokeLinecap="round"
             strokeWidth="2"
           />
-          <text x="220" y="255">
+          <text className="body-map-label" x="220" y="255">
             Kyčel
           </text>
         </Link>
@@ -118,25 +122,25 @@ export default function BodyPartIllustration({
           <circle className="body-map-hit-area" cx="148" cy="368" r="22" />
           <g
             className="body-map-joint"
-            fill="#d8eeea"
-            stroke="#117c84"
+            fill="#ffffff"
+            stroke={accent}
             strokeWidth="3"
           >
-            <circle cx="132" cy="368" r="9" />
-            <circle cx="148" cy="368" r="9" />
+            <circle cx="131" cy="368" r="7" />
+            <circle cx="149" cy="368" r="7" />
           </g>
-          <g fill="#117c84">
-            <circle cx="132" cy="368" r="3" />
-            <circle cx="148" cy="368" r="3" />
+          <g fill={accent}>
+            <circle cx="131" cy="368" r="2.5" />
+            <circle cx="149" cy="368" r="2.5" />
           </g>
           <path
-            d="M158 368h55"
+            d="M157 368h56"
             fill="none"
-            stroke="#117c84"
+            stroke={accent}
             strokeLinecap="round"
             strokeWidth="2"
           />
-          <text x="220" y="372">
+          <text className="body-map-label" x="220" y="372">
             Koleno
           </text>
         </Link>

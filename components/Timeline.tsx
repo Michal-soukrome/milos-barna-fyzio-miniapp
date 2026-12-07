@@ -64,7 +64,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
             className="grid grid-cols-[5.5rem_2.5rem_1fr] gap-x-3 sm:grid-cols-[8rem_2.5rem_1fr] sm:gap-x-5"
           >
             {/* Years */}
-            <p className="font-extrabold flex h-10 items-center justify-end whitespace-nowrap text-base text-blue-800 tabular-nums sm:text-xl">
+            <p className="font-display font-semibold flex h-10 items-center justify-end whitespace-nowrap text-base text-brand tabular-nums sm:text-xl">
               {item.years}
             </p>
 
@@ -73,38 +73,38 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
               <span
                 className={
                   current
-                    ? "flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-700 text-white ring-4 ring-blue-100"
-                    : "flex size-10 shrink-0 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-blue-700"
+                    ? "flex size-10 shrink-0 items-center justify-center rounded-full bg-brand text-white ring-4 ring-brand-tint"
+                    : "flex size-10 shrink-0 items-center justify-center rounded-full border border-brand/30 bg-brand-tint text-brand"
                 }
               >
                 {icons[item.kind]}
               </span>
               <span
                 aria-hidden="true"
-                className="my-1.5 w-0.5 flex-1 rounded-full bg-blue-100 [li:last-child_&]:hidden"
+                className="my-1.5 w-0.5 flex-1 rounded-full bg-brand/20 [li:last-child_&]:hidden"
               />
             </div>
 
             {/* Content */}
             <div className="pb-10 [li:last-child_&]:pb-0">
-              <h3 className="flex min-h-10 items-center text-lg font-bold leading-snug text-slate-800">
+              <h3 className="flex min-h-10 items-center font-display text-xl font-semibold leading-snug text-ink">
                 {item.title}
               </h3>
               {item.place && (
-                <p className="text-sm text-slate-600">{item.place}</p>
+                <p className="text-sm text-ink-soft">{item.place}</p>
               )}
               <p className="mt-2">
-                <span className="inline-block rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-800">
+                <span className="inline-block rounded-full bg-brand-tint px-2.5 py-0.5 text-xs font-semibold text-brand">
                   {item.kind}
                 </span>
                 {current && (
-                  <span className="ml-2 inline-block rounded-full bg-blue-700 px-2.5 py-0.5 text-xs font-semibold text-white">
+                  <span className="ml-2 inline-block rounded-full bg-brand px-2.5 py-0.5 text-xs font-semibold text-white">
                     Současnost
                   </span>
                 )}
               </p>
               {item.note && (
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600">
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">
                   {item.note}
                 </p>
               )}
