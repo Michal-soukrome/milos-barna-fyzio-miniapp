@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, ClipboardList, HeartPulse } from "lucide-react";
 import PageContainer from "@/components/PageContainer";
@@ -30,8 +29,8 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="grid items-center gap-10 border-t border-[#dfe9e8] py-12 lg:grid-cols-2 lg:gap-16">
-        <div>
+      <section className="border-t border-[#dfe9e8] py-12">
+        <div className="max-w-3xl">
           <p className="reference-eyebrow">O mně</p>
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
             Zpátky k pohybu.<br /><span className="text-[#117c84]">S informacemi, kterým rozumíte.</span>
@@ -43,9 +42,6 @@ export default function HomePage() {
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">Objednat se <ArrowUpRight aria-hidden="true" size={16} /></a>
             <Link href="/o-mne" className="btn-secondary">Více o mně</Link>
           </div>
-        </div>
-        <div className="relative min-h-[350px] overflow-hidden rounded-[28px] bg-gradient-to-br from-[#164258] to-[#0c273b] shadow-xl sm:min-h-115">
-          <Image src="/milos/milos_barna_ml.jpeg" alt="Portrét MUDr. Miloše Barny" fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover object-top" />
         </div>
       </section>
     </PageContainer>

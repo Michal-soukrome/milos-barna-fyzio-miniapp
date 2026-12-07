@@ -30,6 +30,7 @@ button {
 .reference-hero {
   position: relative;
   overflow: hidden;
+  margin-inline: calc(50% - 50vw);
   background: linear-gradient(145deg, #17394e, #0e2d42);
   color: white;
 }
